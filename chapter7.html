@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第7章 绘制 3D 图表和统计地图｜《数据可视化》课程网站</title>
-<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<title>第7章 绘制3D图表和统计地图｜《数据可视化》课程网站</title>
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站第7章：3D柱形图、衰减正弦波动画、航线统计地图和3D曲面图。">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="chapter7">
@@ -26,31 +26,26 @@
 </header>
 <main id="main" class="container">
 
-<!--
-  第 7 章页面（骨架）。替换要点：
-  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
-  2. 每幅图表：替换 images/ch7-*.png 图片、图题、四项说明与核心代码；
-  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 7-1 等）保持一致。
--->
 <nav class="breadcrumb" aria-label="面包屑">
   <a href="index.html">首页</a> &nbsp;/&nbsp; 第 7 章
 </nav>
 
 <section class="chapter-hero">
   <h1>第 7 章　绘制 3D 图表和统计地图</h1>
-  <p class="ch-sub">三维图表、动画与统计地图的绘制方法，重点说明三维视角、投影等设置与场景局限。</p>
+  <p class="ch-sub">从二维图形扩展到三维空间和地理坐标，使用 3D 柱形图、动画、航线地图与曲面图表达更复杂的数据关系。</p>
   <div class="knowledge-block">
-    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <h3>本章知识主线与图表构成</h3>
     <div class="ph-block">
-      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
-      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 7-1 至图 7-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+      <p class="ph-title">本章围绕“3D 图表、动画和统计地图”完成 4 幅练习图。</p>
+      <p>图 7-1 使用 bar3d 绘制三维柱形图；图 7-2 展示衰减正弦波动画的静态帧，实际动画可导出为 GIF；图 7-3 使用地图底图和经纬度坐标绘制北京至吉隆坡航线；图 7-4 使用 plot_surface 绘制 Peaks 函数三维曲面，并通过颜色条表示高度。</p>
     </div>
     <div class="knowledge-points">
-      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <strong>本章对应知识点：</strong>
       <ul>
-<li>三维图表：plot_surface（曲面）、plot_wireframe（线框）、scatter3D（三维散点）、plot3D（三维折线）等；视角由 view_init 的 elev / azim 控制。</li>
-<li>动画：FuncAnimation 按帧更新数据或视角，可保存为 GIF / MP4（需相应写入器）。</li>
-<li>统计地图：将统计量映射到地理区域（如 choropleth 分级填色）；注意地图投影、边界数据来源与比例尺。</li>
+        <li>mplot3d 三维坐标系：三维柱形图、曲面图、坐标轴标签和视角调整。</li>
+        <li>FuncAnimation 动画制作：随时间更新曲线，可保存为 GIF 或 MP4。</li>
+        <li>地理统计地图：地图底图、经纬度定位、城市标记和航线连线。</li>
+        <li>三维曲面颜色映射：使用 cmap 和 colorbar 表达 Z 轴数值。</li>
       </ul>
     </div>
   </div>
@@ -58,140 +53,256 @@
 
 <section class="section" id="charts">
   <div class="section-head">
-    <h2>本章图表（3 幅占位）</h2>
+    <h2>本章图表（4 幅）</h2>
     <span class="section-tip">点击图片可放大查看</span>
   </div>
 
   <article class="chart-card" id="fig-7-1">
     <header class="chart-head">
       <span class="chart-no">图 7-1</span>
-      <h3>三维曲面 / 三维散点</h3>
+      <h3>3D 柱形图：三维空间中的柱体高度比较</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch7-1.png" alt="图 7-1 占位图：三维曲面 / 三维散点"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch7-1.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch7-1.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter7/fig7-1_3d_bar.png" alt="图 7-1　3D柱形图" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 7-1　【请替换：图题，如“二元函数三维曲面图”】</figcaption>
+      <figcaption class="chart-caption">图 7-1　习题 1：3D 柱形图</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：x / y / z 三个变量的含义、网格数据来源（构造函数或真实数据）】</p>
+          <p>数据与场景：图中在 X、Y 平面上放置 4 个三维柱体，Z 轴表示高度。柱体高度依次约为 7、5.5、4.2 和 10.5，Z 轴刻度为 0、2、4、6、8、10。该图适合展示两个类别维度与一个数值维度之间的关系。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么需要三维表达；视角 elev / azim 如何影响可读性；三维图在什么情况下反而不如二维等高线】</p>
+          <p>选型理由：普通二维柱形图只能表达一个分类轴和一个数值轴，而 bar3d 可以同时使用 X、Y 两个位置维度和 Z 轴高度，适合展示空间位置或双分类组合。青色填充配合黑色边线，能够区分柱体顶面、侧面和底面。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# from mpl_toolkits.mplot3d import Axes3D
-# ax = fig.add_subplot(111, projection=&#x27;3d&#x27;)
-# ax.plot_surface(X, Y, Z, cmap=&#x27;viridis&#x27;, alpha=0.8)
-# ax.view_init(elev=30, azim=-60)</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+fig = plt.figure(figsize=(10, 8))
+ax = fig.add_subplot(111, projection='3d')
+
+# 柱体左下角位置、底面宽深和高度
+x = [1.2, 2.2, 3.2, 4.0]
+y = [1.2, 1.4, 1.6, 1.8]
+dx = [0.55] * 4
+dy = [0.55] * 4
+z = [7.0, 5.5, 4.2, 10.5]
+
+ax.bar3d(x, y, [0] * 4, dx, dy, z,
+         color='cyan', edgecolor='black', shade=True)
+
+ax.set_xlabel('X轴')
+ax.set_ylabel('Y轴')
+ax.set_zlabel('Z轴（高度）')
+ax.set_xticks([1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5])
+ax.set_yticks([1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5])
+ax.set_zticks([0, 2, 4, 6, 8, 10])
+ax.set_title('习题1：3D 柱形图')
+ax.view_init(elev=25, azim=-55)
+
+plt.tight_layout()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：三维视角下能否看清曲面 / 点的分布；是否存在遮挡；颜色映射是否与 z 值一致】</p>
+          <p>最右侧柱体最高，明显高于其余三个柱体；第三个柱体最矮。三维视角使柱体的位置、体积和高度同时可见，但也会产生一定遮挡，因此实际报告中可通过调整 view_init 的 elev 和 azim 角度选择最佳观察方向。</p>
         </section>
       </div>
     </div>
   </article>
-
 
   <article class="chart-card" id="fig-7-2">
     <header class="chart-head">
       <span class="chart-no">图 7-2</span>
-      <h3>动画（FuncAnimation）</h3>
+      <h3>衰减正弦波动画：静态帧与 GIF 动画</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch7-2.png" alt="图 7-2 占位图：动画（FuncAnimation）"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch7-2.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch7-2.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter7/fig7-2_damped_sine_animation_frame.png" alt="图 7-2　衰减正弦波动画静态帧" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 7-2　【请替换：图题，如“数据随时间变化的动画帧（可在网站中放 GIF / 视频截图）”】</figcaption>
+      <figcaption class="chart-caption">图 7-2　习题 2：衰减正弦波动画（页面展示导出图的静态帧）</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：动画每一帧的数据、帧数与时间间隔；动画表达的变化过程】</p>
+          <p>数据与场景：横轴为时间 t，范围约 0 至 32；纵轴为振幅，范围约 -1 至 1。曲线呈现周期性振荡，但波峰和波谷的绝对值逐渐减小，最后接近 0，符合阻尼衰减正弦信号的特征。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么用动画表达动态过程；帧速与画布大小如何设置；网站上以什么形式展示（GIF / 视频 / 关键帧截图）】</p>
+          <p>选型理由：衰减过程本身随时间变化，静态图只能展示某一时刻或完整曲线，动画可以连续展示波形向前推进和振幅衰减。使用 FuncAnimation 逐帧更新曲线数据，再通过 PillowWriter 保存为 GIF，便于在课件或报告中演示。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# from matplotlib.animation import FuncAnimation
-# def update(frame):
-#     line.set_data(x, y[frame])
-#     return line,
-# ani = FuncAnimation(fig, update, frames=range(n), interval=200)
-# ani.save(&#x27;animation.gif&#x27;, writer=&#x27;pillow&#x27;)</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+
+fig, ax = plt.subplots(figsize=(10, 5))
+line, = ax.plot([], [], color='#1f77b4', linewidth=2.5)
+
+ax.set_xlim(0, 32)
+ax.set_ylim(-1.1, 1.1)
+ax.set_xlabel('时间 t')
+ax.set_ylabel('振幅')
+ax.set_title('习题2：衰减正弦波动画（请查看 GIF 文件）')
+ax.grid(False)
+
+t = np.linspace(0, 32, 500)
+
+def update(frame):
+    # frame 控制当前显示到的时间位置
+    current_t = t[:frame + 1]
+    y = np.exp(-0.12 * current_t) * np.sin(current_t)
+    line.set_data(current_t, y)
+    return line,
+
+ani = FuncAnimation(fig, update, frames=len(t), interval=30, blit=True)
+
+# 保存 GIF；运行前需安装 pillow
+ani.save('damped_sine.gif', writer=PillowWriter(fps=20))
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：动画是否准确呈现变化过程；若网站只放截图，截图是否能代表关键帧；注意不要把动画文件当作静态图占位】</p>
+          <p>静态帧中，第一个负向波谷约为 -0.8，随后正向波峰逐渐降到 0.6、0.3、0.15 附近，说明阻尼项 exp(-0.12t) 使振幅随时间衰减。网站当前展示 PDF 导出的静态曲线；若要完整展示动画效果，应将本人运行生成的 GIF 一并放入课程网站或在报告中说明。</p>
         </section>
       </div>
     </div>
   </article>
 
-
   <article class="chart-card" id="fig-7-3">
     <header class="chart-head">
       <span class="chart-no">图 7-3</span>
-      <h3>统计地图（可选，未完成可省略）</h3>
+      <h3>北京 → 吉隆坡航线图：经纬度地图连线</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch7-3.png" alt="图 7-3 占位图：统计地图（可选，未完成可省略）"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch7-3.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch7-3.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter7/fig7-3_beijing_kuala_lumpur_route_map.png" alt="图 7-3　北京到吉隆坡航线地图" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 7-3　【请替换：图题，如“某地区指标分级填色统计地图”】</figcaption>
+      <figcaption class="chart-caption">图 7-3　习题 3：北京 → 吉隆坡航线图</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：地理区域、指标数值、边界数据来源（如公开 GeoJSON / 地图库）与年份】</p>
+          <p>数据与场景：地图范围约为东经 60°—145°、南纬 10°—北纬 55°，底图包含亚洲东部、东南亚及周边海域。北京标记在约 116°E、40°N，吉隆坡标记在约 102°E、3°N，蓝色航线连接两个城市，红色五角星标记起止点。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么用地图表达区域差异；分级颜色如何选择；投影与边界是否准确；若课程未要求可只保留前两幅，不要虚构地图】</p>
+          <p>选型理由：航线具有明确的地理空间属性，普通折线图无法表达城市所在国家、海域和相对方位。使用地图底图和经纬度坐标绘制航线，能让读者直接判断航线跨越的区域；城市名称和红色星标可以避免起点、终点混淆。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# 示例思路：读取区域边界数据 -&gt; 合并指标 -&gt; 按分级填色 -&gt; 标注图例
-# ax.set_axis_off(); ax.set_title(&#x27;...&#x27;)
-# 具体库与接口以你本人实际使用的为准</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+import cartopy.crs as ccrs
+import cartopy.feature as cfeature
+
+# 城市经纬度：[经度, 纬度]
+beijing = [116.40, 39.90]
+kuala_lumpur = [101.69, 3.14]
+
+fig = plt.figure(figsize=(11, 8))
+ax = fig.add_subplot(1, 1, 1, projection=ccrs.PlateCarree())
+
+ax.set_extent([60, 145, -10, 55], crs=ccrs.PlateCarree())
+ax.add_feature(cfeature.LAND, facecolor='#f2f2f2', edgecolor='black', linewidth=0.6)
+ax.add_feature(cfeature.OCEAN, facecolor='#b8d4ff')
+ax.add_feature(cfeature.COASTLINE, linewidth=0.7)
+ax.add_feature(cfeature.BORDERS, linewidth=0.4, linestyle=':')
+ax.gridlines(draw_labels=True, linestyle='--', alpha=0.5)
+
+# 绘制航线
+ax.plot([beijing[0], kuala_lumpur[0]],
+        [beijing[1], kuala_lumpur[1]],
+        color='blue', linewidth=2.5, transform=ccrs.Geodetic())
+
+# 绘制城市标记和文字
+for city, coord, offset in [
+    ('北京', beijing, (5, 5)),
+    ('吉隆坡', kuala_lumpur, (8, -3))
+]:
+    ax.scatter(coord[0], coord[1], marker='*', s=180,
+               color='red', zorder=5, transform=ccrs.Geodetic())
+    ax.text(coord[0] + offset[0] / 10, coord[1] + offset[1] / 10,
+            city, fontsize=14, transform=ccrs.Geodetic())
+
+ax.set_title('习题3：北京 -> 吉隆坡 航线图', fontsize=18)
+plt.tight_layout()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：颜色深浅是否与指标高低对应；区域名称 / 图例是否完整；地图是否标注数据年份与来源】</p>
+          <p>航线从中国华北地区向南穿过中南半岛附近，到达马来半岛的吉隆坡。地图同时显示经纬度网格、陆地轮廓和海洋底色，使航线的空间位置更加真实。若进一步提升专业性，可将直线替换为大圆航线插值曲线，并增加距离、航班号等信息。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-7-4">
+    <header class="chart-head">
+      <span class="chart-no">图 7-4</span>
+      <h3>Peaks 函数 3D 曲面图：颜色映射与高度表达</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter7/fig7-4_peaks_3d_surface.png" alt="图 7-4　Peaks函数3D曲面图" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 7-4　习题 4：3D 曲面图（Peaks 函数，cmap=viridis）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：X、Y 坐标范围约为 -3 至 3，Z 轴范围约为 -8 至 8。曲面包含一个明显高峰、两个较低峰和一个深谷；右侧颜色条使用 viridis 配色，颜色从深紫（低值）过渡到蓝绿、绿色和黄色（高值）。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：Peaks 函数是典型的二维连续函数，适合用三维曲面展示其在 X、Y 平面上的起伏。仅靠三维透视可能难以准确判断高度，因此配合颜色条和 Z 轴刻度，用位置、高度和颜色三重编码表达数值。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+# 生成网格
+x = np.linspace(-3, 3, 100)
+y = np.linspace(-3, 3, 100)
+X, Y = np.meshgrid(x, y)
+
+# MATLAB 风格 Peaks 函数
+Z = 3 * (1 - X) ** 2 * np.exp(-(X ** 2) - (Y + 1) ** 2) \
+    - 10 * (X / 5 - X ** 3 - Y ** 5) * np.exp(-X ** 2 - Y ** 2) \
+    - 1 / 3 * np.exp(-(X + 1) ** 2 - Y ** 2)
+
+fig = plt.figure(figsize=(10, 8))
+ax = fig.add_subplot(111, projection='3d')
+
+surf = ax.plot_surface(X, Y, Z, cmap='viridis',
+                       linewidth=0, antialiased=True, alpha=0.95)
+
+ax.set_xlabel('X')
+ax.set_ylabel('Y')
+ax.set_zlabel('Z')
+ax.set_xticks([-3, -2, -1, 0, 1, 2, 3])
+ax.set_yticks([-3, -2, -1, 0, 1, 2, 3])
+ax.set_zticks([-8, -6, -4, -2, 0, 2, 4, 6, 8])
+ax.set_title('习题4：3D 曲面图（Peaks 函数，cmap=viridis）')
+ax.view_init(elev=30, azim=-60)
+
+fig.colorbar(surf, shrink=0.65, aspect=12, pad=0.1)
+plt.tight_layout()
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>黄色区域对应曲面最高处，深紫色区域对应低谷；绿色和蓝绿色区域表示中间高度。三维视角与颜色条相互补充，使峰值、谷值和坡面变化更容易识别。调整 view_init 角度可以避免高峰遮挡其他区域。</p>
         </section>
       </div>
     </div>
@@ -200,9 +311,9 @@
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="section-head"><h2>本章问题与解决记录</h2></div>
   <div class="card">
-    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <p>本章制作过程中，重点解决了三维图形视角、动画保存、地图底图依赖和曲面颜色映射问题。以下记录可用于书面报告“问题与解决”部分；提交前应结合本人实际操作再核对。</p>
     <table class="problem-table">
       <thead>
         <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
@@ -210,15 +321,15 @@
       <tbody>
         <tr>
           <td>1</td>
-          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
-          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
-          <td><span class="ph">图 7-__</span></td>
+          <td>3D 柱形图和曲面图默认视角下存在遮挡，高峰或低谷看不清楚；三维坐标轴标签也可能重叠。</td>
+          <td>使用 ax.view_init(elev=..., azim=...) 调整仰角和方位角；通过 set_xlabel、set_ylabel、set_zlabel 和刻度设置明确三个坐标含义，并在曲面图中添加 colorbar。</td>
+          <td>图 7-1、图 7-4</td>
         </tr>
         <tr>
           <td>2</td>
-          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
-          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
-          <td><span class="ph">图 7-__</span></td>
+          <td>航线地图需要地理底图和经纬度坐标，直接用普通坐标系画线会缺少地图背景；动画还需要额外的保存器。</td>
+          <td>使用 cartopy 的 PlateCarree 投影、LAND/OCEAN/COASTLINE 等要素和 Geodetic 变换绘制城市与航线；动画使用 FuncAnimation，并通过 PillowWriter 保存 GIF，运行前确认 cartopy、pillow 等依赖已安装。</td>
+          <td>图 7-2、图 7-3</td>
         </tr>
       </tbody>
     </table>
@@ -229,9 +340,9 @@
   <div class="notice">
     <strong>书面报告对应检查（本章）：</strong>
     <ul>
-      <li>本章每一幅图（图 7-1 至图 7-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
-      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
-      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+      <li>本章 4 幅图（图 7-1 至图 7-4）在报告中均应有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>图 7-2 的 PDF 是动画静态帧；如本人已生成 GIF 或 MP4，应在报告中如实说明文件位置和播放方式，不能把静态帧说成动画文件。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面。</li>
     </ul>
   </div>
 </section>
@@ -249,11 +360,10 @@
 </main>
 <footer class="site-footer">
   <div class="container">
-    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
-    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript），图表素材来自本人课程练习导出的 Matplotlib 图形。</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
-
