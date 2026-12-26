@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第3章 图表辅助元素的定制｜《数据可视化》课程网站</title>
-<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站第3章：网格、参考线、参考区域、注释文本、数据表格与图例定制。">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="chapter3">
@@ -26,31 +26,26 @@
 </header>
 <main id="main" class="container">
 
-<!--
-  第 3 章页面（骨架）。替换要点：
-  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
-  2. 每幅图表：替换 images/ch3-*.png 图片、图题、四项说明与核心代码；
-  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 3-1 等）保持一致。
--->
 <nav class="breadcrumb" aria-label="面包屑">
   <a href="index.html">首页</a> &nbsp;/&nbsp; 第 3 章
 </nav>
 
 <section class="chapter-hero">
   <h1>第 3 章　图表辅助元素的定制</h1>
-  <p class="ch-sub">网格、刻度、参考线与参考区域、注释文本、数据表格、图例等辅助元素的定制方法，重点说明每个辅助元素解决了图表可读性的什么问题。</p>
+  <p class="ch-sub">网格、刻度、参考线与参考区域、注释文本、数据表格、图例等辅助元素的定制方法，重点说明每个辅助元素如何提高图表的可读性和信息表达效率。</p>
   <div class="knowledge-block">
-    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <h3>本章知识主线与图表构成</h3>
     <div class="ph-block">
-      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
-      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 3-1 至图 3-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+      <p class="ph-title">本章围绕“让图形更容易读、让重点更突出”的目标，完成 5 幅图表辅助元素练习。</p>
+      <p>图 3-1 使用网格和数学刻度辅助读取正弦、余弦曲线；图 3-2 使用均值参考线、箭头注释和图例突出电影票房的平均水平与冠军作品；图 3-3 在饼图中加入中心注释和数据表格；图 3-4 使用参考区域标出正弦、余弦同时为正的区间；图 3-5 使用均值参考线、文本注释和图例比较高二各班男女生英语平均成绩。</p>
     </div>
     <div class="knowledge-points">
-      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <strong>本章对应知识点：</strong>
       <ul>
-<li>网格（grid）：辅助读数，避免读者目测坐标；参考线（axvline / axhline）与参考区域（axvspan / axhspan）：标出阈值、均值或重点区间。</li>
-<li>注释文本（text / annotate）：对关键点、异常点进行说明；数据表格（table）：在图中直接给出精确数值。</li>
-<li>图例（legend）：说明不同颜色 / 线型 / 标记对应的系列；可调整位置、字号、边框与多图例。</li>
+        <li>网格（grid）：辅助读数，避免读者仅凭坐标目测数值。</li>
+        <li>参考线（axvline / axhline）与参考区域（axvspan / axhspan）：标出均值、阈值或重点区间。</li>
+        <li>注释文本（text / annotate）：说明关键点、异常点和结论；数据表格（table）：在图中给出精确数值。</li>
+        <li>图例（legend）：说明不同颜色、线型或标记对应的系列，并通过位置和样式调整避免遮挡数据。</li>
       </ul>
     </div>
   </div>
@@ -58,138 +53,265 @@
 
 <section class="section" id="charts">
   <div class="section-head">
-    <h2>本章图表（3 幅占位）</h2>
+    <h2>本章图表（5 幅）</h2>
     <span class="section-tip">点击图片可放大查看</span>
   </div>
 
   <article class="chart-card" id="fig-3-1">
     <header class="chart-head">
       <span class="chart-no">图 3-1</span>
-      <h3>网格、参考线与参考区域</h3>
+      <h3>正弦余弦曲线图的刻度与网格设置</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch3-1.png" alt="图 3-1 占位图：网格、参考线与参考区域"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch3-1.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch3-1.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter3/fig3-1_grid_ticks_sin_cos.png" alt="图 3-1　正弦余弦曲线图的刻度与网格设置" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 3-1　【请替换：图题，如“带均值参考线与达标区间的成绩分布图”】</figcaption>
+      <figcaption class="chart-caption">图 3-1　正弦余弦曲线图的刻度与网格设置</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：图中数据与参考线 / 参考区域的阈值来源（如均值、合格线）、要表达什么问题】</p>
+          <p>数据与场景：横轴为角度变量 x，范围约为 −π 到 π；纵轴为 sin(x) 与 cos(x) 的函数值，范围约为 −1 到 1。图中同时绘制正弦曲线和余弦曲线，用于观察两条曲线的周期、交点和正负变化。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么需要网格与参考线；它们分别帮助读者完成什么读数或判断；参考区域为何比单纯画线更清楚】</p>
+          <p>选型理由：折线图适合展示连续函数的变化趋势。由于三角函数具有明确的周期性和数学刻度，使用 π、π/2 等刻度比普通小数更符合函数含义；加入虚线网格后，读者可以快速判断曲线在 0、±1/2、±1 等位置的取值。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# ax.grid(True, linestyle=&#x27;--&#x27;, alpha=0.5)
-# ax.axhline(y=mean_val, color=&#x27;red&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;均值&#x27;)
-# ax.axvspan(x0, x1, color=&#x27;yellow&#x27;, alpha=0.2, label=&#x27;重点区间&#x27;)
-# ax.legend()</code></pre>
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-np.pi, np.pi, 400)
+plt.plot(x, np.sin(x), label='正弦')
+plt.plot(x, np.cos(x), label='余弦')
+plt.xticks([-np.pi, -np.pi/2, 0, np.pi/2, np.pi],
+           ['$-\\pi$', '$-\\pi/2$', '0', '$\\pi/2$', '$\\pi$'])
+plt.yticks([-1, -0.5, 0, 0.5, 1],
+           ['$-1$', '$-\\frac{1}{2}$', '0', '$\\frac{1}{2}$', '1'])
+plt.grid(True, linestyle='--', alpha=0.6)
+plt.xlabel('x轴')
+plt.ylabel('y轴')
+plt.title('练习 1：正弦余弦曲线图的刻度与网格设置')
+plt.legend()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：加入辅助元素后读者能更快读出什么；参考线 / 区域是否准确对应数据中的阈值】</p>
+          <p>网格线与数学刻度共同建立了坐标参照，能够清楚看出 sin(x) 在 x=0 时为 0、在 x=π/2 附近达到 1，cos(x) 在 x=0 时为 1。图例位于右上角，没有遮挡两条曲线的主要峰值，整体可读性较好。</p>
         </section>
       </div>
     </div>
   </article>
-
 
   <article class="chart-card" id="fig-3-2">
     <header class="chart-head">
       <span class="chart-no">图 3-2</span>
-      <h3>注释文本与数据表格</h3>
+      <h3>2019 年内地电影票房排行榜：均值参考线与冠军注释</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch3-2.png" alt="图 3-2 占位图：注释文本与数据表格"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch3-2.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch3-2.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter3/fig3-2_boxoffice_reference_annotation.png" alt="图 3-2　2019年内地电影票房排行榜" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 3-2　【请替换：图题，如“标注最高值并附数据表格的柱形图”】</figcaption>
+      <figcaption class="chart-caption">图 3-2　2019 年内地电影票房排行榜（均值参考线与冠军注释）</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：注释指向的关键点、表格中展示的精确数值及其来源】</p>
+          <p>数据与场景：图中展示 16 部电影的总票房，横轴单位为亿元，纵轴为电影名称。红色竖向虚线表示平均票房 19.40 亿元；蓝色箭头注释指向票房最高的《哪吒之魔童降世》，标注为“年度票房冠军”。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么用 annotate 而不是普通 text；数据表格解决了图形无法精确读数的什么问题；注释位置如何避免遮挡】</p>
+          <p>选型理由：电影名称较长且类别较多，水平条形图比垂直柱形图更适合排版。使用 axvline 绘制均值参考线，可以让每部电影与平均水平进行横向比较；使用 annotate 添加箭头注释，能够直接指出最大值，避免读者逐条寻找。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# ax.annotate(&#x27;最大值&#x27;, xy=(x, y), xytext=(x+0.2, y+...),
-#              arrowprops=dict(arrowstyle=&#x27;-&gt;&#x27;))
-# ax.table(cellText=..., colLabels=..., loc=&#x27;bottom&#x27;)
-# plt.subplots_adjust(bottom=0.25)   # 给表格留出空间</code></pre>
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+movies = ['银河补习班', '阿丽塔:战斗天使', '哥斯拉2:怪兽之王',
+          '比悲伤更悲伤的故事', '惊奇队长', '大黄蜂', '扫毒2天地对决',
+          '速度与激情:特别行动', '蜘蛛侠:英雄远征', '烈火英雄', '飞驰人生',
+          '疯狂的外星人', '复仇者联盟4:终局之战', '流浪地球', '哪吒之魔童降世']
+box_office = [8.8, 8.9, 9.3, 9.5, 10.4, 11.5, 12.9, 14.0,
+              14.3, 16.9, 17.2, 22.1, 42.4, 46.6, 49.7]
+mean_value = 19.40
+
+plt.barh(movies, box_office, color='#FFA500', label='单片票房')
+plt.axvline(mean_value, color='red', linestyle=':', linewidth=2,
+            label=f'平均票房：{mean_value:.2f} 亿')
+plt.annotate('年度票房冠军',
+             xy=(box_office[-1], len(movies)-1),
+             xytext=(52, len(movies)-0.2),
+             arrowprops=dict(arrowstyle='->', color='blue', lw=2),
+             fontsize=13)
+plt.xlabel('总票房（亿元）')
+plt.ylabel('电影名称')
+plt.title('练习 2：2019年内地电影票房排行榜')
+plt.legend(loc='lower right')
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：注释是否准确指向目标；表格与图形数值是否一致；是否存在文字遮挡或超出画布】</p>
+          <p>红色参考线将低于和高于平均票房的影片分开，能直观看到多数影片位于均值左侧，而《复仇者联盟 4：终局之战》《流浪地球》《哪吒之魔童降世》明显高于均值。箭头注释准确指向最高条形，图例同时说明了条形和参考线的含义。</p>
         </section>
       </div>
     </div>
   </article>
 
-
   <article class="chart-card" id="fig-3-3">
     <header class="chart-head">
       <span class="chart-no">图 3-3</span>
-      <h3>图例定制</h3>
+      <h3>果酱面包配料比例：饼图、中心注释与数据表格</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch3-3.png" alt="图 3-3 占位图：图例定制"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch3-3.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch3-3.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter3/fig3-3_pie_table_annotation.png" alt="图 3-3　果酱面包配料比例" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 3-3　【请替换：图题，如“多系列折线图的图例定制效果”】</figcaption>
+      <figcaption class="chart-caption">图 3-3　果酱面包配料比例（饼图、中心注释与数据表格）</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：图例中各系列名称、颜色 / 线型与数据系列的对应关系】</p>
+          <p>数据与场景：图中展示面粉 250 g、全麦粉 150 g、酵母 4 g、苹果酱 250 g、鸡蛋 50 g、黄油 30 g、盐 4 g、白糖 20 g 的配料重量。饼图用于表现各配料占总重量的比例，下方表格给出精确重量。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么要调整图例位置、字号与列数；图例放在图内还是图外的取舍；如何避免遮挡数据】</p>
+          <p>选型理由：饼图适合表达整体构成，能够快速比较各配料在总重量中的占比。由于酵母、盐等配料占比很小，仅靠饼图扇区难以精确读数，因此在图下方增加 table 数据表格，并在饼图中心加入“配料比例”文本，使图形直观性和数值准确性相互补充。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# ax.legend(loc=&#x27;upper left&#x27;, fontsize=9, ncol=2,
-#           frameon=True, framealpha=0.9, shadow=False)
-# 若图内空间不足：bbox_to_anchor=(1.02, 1), loc=&#x27;upper left&#x27;</code></pre>
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+labels = ['面粉', '全麦粉', '酵母', '苹果酱', '鸡蛋', '黄油', '盐', '白糖']
+weights = [250, 150, 4, 250, 50, 30, 4, 20]
+explode = [0.04, 0.04, 0.08, 0.04, 0.04, 0.04, 0.08, 0.04]
+
+fig, ax = plt.subplots(figsize=(10, 8))
+ax.pie(weights, labels=None, autopct='%.1f%%', startangle=90,
+       explode=explode, pctdistance=0.75)
+ax.text(0, 0, '配料比例', ha='center', va='center', fontsize=14,
+        bbox=dict(boxstyle='round,pad=0.35', facecolor='#E6D8B8'))
+ax.legend(labels, title='配料', loc='upper right', bbox_to_anchor=(1.25, 1))
+table = ax.table(cellText=[weights], rowLabels=['重量(g)'],
+                 colLabels=labels, loc='bottom', cellLoc='center')
+table.auto_set_font_size(False)
+table.set_fontsize(11)
+plt.subplots_adjust(bottom=0.22)
+plt.title('练习 3：果酱面包配料比例')
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：图例是否与图中系列一一对应；是否遮挡关键数据；读者能否仅凭图例读懂各系列】</p>
+          <p>面粉和苹果酱各占约 33.0%，是配料中占比最大的两部分；全麦粉约占 19.8%。酵母和盐均仅占 0.5%，扇区很窄，下方表格可补充精确数值。中心注释明确了饼图主题，右侧图例解决了扇区名称较多的问题。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-3-4">
+    <header class="chart-head">
+      <span class="chart-no">图 3-4</span>
+      <h3>正弦余弦函数都为正的区域：参考区域标注</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter3/fig3-4_axvspan_positive_region.png" alt="图 3-4　正弦余弦函数都为正的区域" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 3-4　正弦余弦函数都为正的区域（参考区域标注）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：横轴为角度变量 x，纵轴为 sin(x) 和 cos(x) 的函数值。浅绿色竖向区域位于 0 到 π/2 之间，表示正弦函数和余弦函数同时为正的区间。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：axvspan 可以在指定 x 区间内绘制半透明背景区域，比单独画两条边界线更能突出“区间”概念。将参考区域与两条函数曲线叠加，可以直接观察该区间内两条曲线均位于 y=0 上方。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-np.pi, np.pi, 500)
+plt.plot(x, np.sin(x), label='sin(x)')
+plt.plot(x, np.cos(x), label='cos(x)')
+plt.axvspan(0, np.pi/2, color='lightgreen', alpha=0.35)
+plt.axhline(0, color='black', linewidth=0.8)
+plt.xticks([-np.pi, -np.pi/2, 0, np.pi/2, np.pi],
+           ['$-\\pi$', '$-\\pi/2$', '0', '$\\pi/2$', '$\\pi$'])
+plt.yticks([-1, -0.5, 0, 0.5, 1],
+           ['$-1$', '$-\\frac{1}{2}$', '0', '$\\frac{1}{2}$', '1'])
+plt.grid(True, linestyle='--', alpha=0.5)
+plt.xlabel('x轴')
+plt.ylabel('y轴')
+plt.title('练习 4：正弦余弦函数都为正的区域')
+plt.legend(loc='upper right')
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>在 0 到 π/2 区间内，sin(x) 从 0 上升到 1，cos(x) 从 1 下降到 0，二者均为正值；浅绿色区域准确覆盖该范围。参考区域没有遮挡曲线主体，读者可以同时看到区间边界和函数变化。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-3-5">
+    <header class="chart-head">
+      <span class="chart-no">图 3-5</span>
+      <h3>高二各班男女生英语平均成绩：参考线、注释与图例</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter3/fig3-5_grouped_bar_reference_annotation.png" alt="图 3-5　高二各班男生女生英语平均成绩" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 3-5　高二各班男生、女生英语平均成绩（参考线、注释与图例）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中比较高二 1 班至高二 6 班男生和女生的英语平均成绩，纵轴为分数，范围从 80 到 94 分。灰色虚线表示全校平均成绩，约为 88.6 分；文本注释标出“全校平均分”。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：分组柱形图适合比较同一班级内男生和女生的成绩，也能横向比较不同班级。使用 axhline 绘制全校平均参考线，可以判断各班男女平均成绩高于还是低于全校水平；文本注释和图例分别说明参考线含义与柱形系列。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+classes = ['高二1班', '高二2班', '高二3班', '高二4班', '高二5班', '高二6班']
+boys = [90.5, 89.5, 88.7, 88.5, 85.2, 86.6]
+girls = [92.7, 87.0, 90.5, 85.0, 89.5, 89.8]
+school_mean = 88.6
+x = np.arange(len(classes))
+width = 0.35
+
+plt.bar(x - width/2, boys, width, label='男生平均成绩', color='#1f77b4')
+plt.bar(x + width/2, girls, width, label='女生平均成绩', color='#ff7f0e')
+plt.axhline(school_mean, color='gray', linestyle='--', linewidth=2,
+            label='全校平均成绩')
+plt.text(3.05, school_mean + 0.55, '全校平均分', color='#8b0000',
+         fontsize=13, bbox=dict(boxstyle='round,pad=0.3', facecolor='white',
+                                edgecolor='#d6b656'))
+plt.xticks(x, classes)
+plt.ylim(80, 95)
+plt.ylabel('分数')
+plt.title('练习 5：高二各班男生、女生英语平均成绩')
+plt.legend(loc='lower right')
+plt.grid(axis='y', linestyle='--', alpha=0.4)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>高二 1 班女生平均成绩最高，约为 92.7 分；高二 4 班女生和高二 5 班男生成绩相对较低。灰色参考线使全校平均水平一目了然，图例位于右下角，未遮挡主要柱形。图中同时完成了类别比较、均值参照和重点标注。</p>
         </section>
       </div>
     </div>
@@ -198,9 +320,9 @@
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="section-head"><h2>本章问题与解决记录</h2></div>
   <div class="card">
-    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <p>本章制作过程中，重点解决了辅助元素位置、图例遮挡和图片路径问题。以下记录可用于书面报告“问题与解决”部分；提交前应结合本人实际操作再核对。</p>
     <table class="problem-table">
       <thead>
         <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
@@ -208,15 +330,15 @@
       <tbody>
         <tr>
           <td>1</td>
-          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
-          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
-          <td><span class="ph">图 3-__</span></td>
+          <td>多个辅助元素同时显示时，图例、注释和参考线容易与图形数据重叠。</td>
+          <td>根据图形空间调整图例位置，如使用 lower right、upper right 或 bbox_to_anchor；注释使用 xytext 指定文本位置，并通过 arrowprops 指向目标。</td>
+          <td>图 3-2、图 3-5</td>
         </tr>
         <tr>
           <td>2</td>
-          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
-          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
-          <td><span class="ph">图 3-__</span></td>
+          <td>饼图中占比较小的配料扇区无法准确读出数值，且页面图片路径错误会导致裂图。</td>
+          <td>在饼图下方使用 table 展示精确重量；网站图片统一放入 images/chapter3/，HTML 中使用相对路径 images/chapter3/文件名，并在部署后通过无痕窗口检查。</td>
+          <td>图 3-3</td>
         </tr>
       </tbody>
     </table>
@@ -227,9 +349,9 @@
   <div class="notice">
     <strong>书面报告对应检查（本章）：</strong>
     <ul>
-      <li>本章每一幅图（图 3-1 至图 3-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
-      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
-      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+      <li>本章 5 幅图（图 3-1 至图 3-5）在报告中均应有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面。</li>
+      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与图表必须能在本网站找到对应。</li>
     </ul>
   </div>
 </section>
@@ -247,11 +369,10 @@
 </main>
 <footer class="site-footer">
   <div class="container">
-    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
-    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript），图表素材来自本人课程练习导出的 Matplotlib 图形。</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
-
