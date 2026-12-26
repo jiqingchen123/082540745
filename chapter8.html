@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第8章 使用 matplotlib 绘制其他类型图表｜《数据可视化》课程网站</title>
-<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<title>第8章 使用 Matplotlib 绘制其他类型图表｜《数据可视化》课程网站</title>
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站第8章：等高线图、流线图、棉棒图、哑铃图、甘特图、人口金字塔、漏斗图、桑基图、树状图和华夫饼图。">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="chapter8">
@@ -26,31 +26,26 @@
 </header>
 <main id="main" class="container">
 
-<!--
-  第 8 章页面（骨架）。替换要点：
-  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
-  2. 每幅图表：替换 images/ch8-*.png 图片、图题、四项说明与核心代码；
-  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 8-1 等）保持一致。
--->
 <nav class="breadcrumb" aria-label="面包屑">
   <a href="index.html">首页</a> &nbsp;/&nbsp; 第 8 章
 </nav>
 
 <section class="chapter-hero">
-  <h1>第 8 章　使用 matplotlib 绘制其他类型图表</h1>
-  <p class="ch-sub">等高线图、流线图、棉棒图、哑铃图、甘特图、人口金字塔图、漏斗图、桑基图、树状图、华夫饼图等高级图表，重点说明每种图表的独特表达能力与适用场景。</p>
+  <h1>第 8 章　使用 Matplotlib 绘制其他类型图表</h1>
+  <p class="ch-sub">综合运用等高线、流线、棉棒、哑铃、甘特、人口金字塔、漏斗、桑基、树状和华夫饼等图表，表达分布、流向、流程、层级与构成。</p>
   <div class="knowledge-block">
-    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <h3>本章知识主线与图表构成</h3>
     <div class="ph-block">
-      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
-      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 8-1 至图 8-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+      <p class="ph-title">本章共完成 10 幅拓展图表练习。</p>
+      <p>图 8-1 至图 8-2 用于空间场和流场可视化；图 8-3 至图 8-5 用于波动、前后对比和项目进度；图 8-6 至图 8-8 用于人口结构、销售转化和收支流向；图 8-9 至图 8-10 用于聚类层级和时间构成。</p>
     </div>
     <div class="knowledge-points">
-      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <strong>本章对应知识点：</strong>
       <ul>
-<li>等高线图（contour / contourf）：在二维平面表达三维高度；流线图（streamplot）：表达向量场 / 流动方向。</li>
-<li>棉棒图（stem）：带标记的离散杆状图；哑铃图（hlines + 两端点）：对比两个时点 / 两组数值；甘特图（barh）：项目进度与时间安排。</li>
-<li>人口金字塔图：年龄与性别的人口结构；漏斗图：流程各环节转化；桑基图：流量与流向；树状图：层级结构；华夫饼图：占比的格子化表达。</li>
+        <li>contour / contourf 等高线图、streamplot 流线图。</li>
+        <li>stem 棉棒图、哑铃图、barh 甘特图与人口金字塔。</li>
+        <li>漏斗图、Sankey 桑基图、scipy dendrogram 树状图和华夫饼网格图。</li>
+        <li>根据数据关系选择图表：分布、趋势、对比、流程、流向、层级和占比。</li>
       </ul>
     </div>
   </div>
@@ -58,147 +53,374 @@
 
 <section class="section" id="charts">
   <div class="section-head">
-    <h2>本章图表（3 幅占位）</h2>
+    <h2>本章图表（10 幅）</h2>
     <span class="section-tip">点击图片可放大查看</span>
   </div>
 
   <article class="chart-card" id="fig-8-1">
-    <header class="chart-head">
-      <span class="chart-no">图 8-1</span>
-      <h3>等高线图 / 流线图</h3>
-    </header>
+    <header class="chart-head"><span class="chart-no">图 8-1</span><h3>地区气象气压分布模拟：等高线图</h3></header>
     <figure class="chart-figure">
-      <div class="chart-frame">
-        <img class="chart-img" src="images/ch8-1.png" alt="图 8-1 占位图：等高线图 / 流线图"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch8-1.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch8-1.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
-      </div>
-      <figcaption class="chart-caption">图 8-1　【请替换：图题，如“二元函数等高线图”或“向量场流线图”】</figcaption>
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-1_contour_pressure.png" alt="图 8-1　地区气象气压分布模拟等高线图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-1　练习 1：地区气象气压分布模拟（等高线图）</figcaption>
     </figure>
-    <div class="chart-body">
-      <div class="report-grid">
-        <section class="report-item report-data">
-          <h4>① 数据与场景</h4>
-          <p>【请替换：等高线对应的高度变量 / 流线对应的向量场数据及其来源】</p>
-        </section>
-        <section class="report-item report-reason">
-          <h4>② 选型理由</h4>
-          <p>【请替换：为什么选等高线或流线图；它在二维平面上表达了什么三维 / 场信息；与三维曲面相比的优劣】</p>
-        </section>
-        <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# cs = ax.contour(X, Y, Z, levels=10, cmap=&#x27;viridis&#x27;)
-# ax.clabel(cs, inline=True, fontsize=8)
-# ax.streamplot(X, Y, U, V, color=..., density=1.2)</code></pre>
-        </section>
-        <section class="report-item report-effect">
-          <h4>④ 效果解读</h4>
-          <p>【请替换：等高线疏密是否反映坡度 / 变化快慢；流线方向是否与向量数据一致；标注是否清晰】</p>
-        </section>
-      </div>
-    </div>
-  </article>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>横轴和纵轴均为空间坐标，范围约 -5 至 5；颜色条表示气压强度，范围约 -2 至 2。红色区域为高压中心，蓝色区域为低压中心，等值线标注了 0、±0.2、±0.5、±0.8、±1.0、±1.2、±1.5、±1.8 等数值。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>气压在二维平面上连续变化，等高线图可以同时表达空间位置、数值大小和梯度方向；填色 contourf 与线条 contour 组合后，比普通散点图更适合展示连续场。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import numpy as np
+import matplotlib.pyplot as plt
 
+x = np.linspace(-5, 5, 300)
+y = np.linspace(-5, 5, 300)
+X, Y = np.meshgrid(x, y)
+Z = 2 * np.sin(X) * np.cos(Y)
+
+fig, ax = plt.subplots(figsize=(10, 7))
+levels = np.arange(-2, 2.01, 0.2)
+cf = ax.contourf(X, Y, Z, levels=levels, cmap='coolwarm')
+cs = ax.contour(X, Y, Z, levels=levels, colors='black', linewidths=0.8)
+ax.clabel(cs, inline=True, fontsize=11, fmt='%.1f')
+fig.colorbar(cf, ax=ax, label='气压强度')
+ax.set_title('练习1：地区气象气压分布模拟（等高线图）')
+ax.set_xlim(-5, 5)
+ax.set_ylim(-5, 5)
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>图中红色高压中心与蓝色低压中心交替分布，闭合等高线越密集，说明气压变化越快。该图是模拟场，不代表真实气象观测数据；正式报告中应注明数据来源或模拟函数。</p></section>
+    </div></div>
+  </article>
 
   <article class="chart-card" id="fig-8-2">
-    <header class="chart-head">
-      <span class="chart-no">图 8-2</span>
-      <h3>甘特图 / 哑铃图 / 棉棒图</h3>
-    </header>
+    <header class="chart-head"><span class="chart-no">图 8-2</span><h3>液体涡流模型：流线图</h3></header>
     <figure class="chart-figure">
-      <div class="chart-frame">
-        <img class="chart-img" src="images/ch8-2.png" alt="图 8-2 占位图：甘特图 / 哑铃图 / 棉棒图"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch8-2.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch8-2.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
-      </div>
-      <figcaption class="chart-caption">图 8-2　【请替换：图题，如“项目进度甘特图”或“两期指标对比哑铃图”】</figcaption>
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-2_streamplot_vortex.png" alt="图 8-2　液体涡流模型流线图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-2　练习 2：液体涡流模型（流线图）</figcaption>
     </figure>
-    <div class="chart-body">
-      <div class="report-grid">
-        <section class="report-item report-data">
-          <h4>① 数据与场景</h4>
-          <p>【请替换：任务名称、起止时间（甘特）或两组对比数值（哑铃）、数据来源】</p>
-        </section>
-        <section class="report-item report-reason">
-          <h4>② 选型理由</h4>
-          <p>【请替换：该图对应时间安排还是两组对比；为什么用 barh / hlines 实现；与普通柱形图相比表达优势】</p>
-        </section>
-        <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# 甘特：ax.barh(y, width, left=start)
-# 哑铃：ax.hlines(y, x1, x2, color=&#x27;gray&#x27;); ax.scatter(x1, y); ax.scatter(x2, y)
-# 棉棒：ax.stem(x, y, basefmt=&#x27; &#x27;)</code></pre>
-        </section>
-        <section class="report-item report-effect">
-          <h4>④ 效果解读</h4>
-          <p>【请替换：时间轴 / 对比两端是否清楚；任务或类别标签是否完整；颜色与图例是否对应】</p>
-        </section>
-      </div>
-    </div>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>坐标范围为 -3 至 3，流线围绕原点形成近似同心圆的涡旋结构。箭头表示流动方向，颜色由中心的紫蓝色向外围逐渐过渡到橙黄色，可用于表达流速大小或其他随半径变化的标量。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>流线图用于展示向量场的方向和路径，适合流体、磁场、风场等数据。相比在每个网格点画箭头，streamplot 的连续曲线更能表现涡旋的整体运动形态。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-3, 3, 100)
+y = np.linspace(-3, 3, 100)
+X, Y = np.meshgrid(x, y)
+
+# 逆时针涡旋速度场：切向速度与位置相关
+U = -Y
+V = X
+speed = np.sqrt(U**2 + V**2)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+strm = ax.streamplot(X, Y, U, V, color=speed, cmap='plasma',
+                     linewidth=2, density=1.6, arrowsize=1.2)
+fig.colorbar(strm.lines, ax=ax)
+ax.set_aspect('equal')
+ax.set_xlim(-3, 3)
+ax.set_ylim(-3, 3)
+ax.set_title('练习2：液体涡流模型（流线图）')
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>流线围绕中心旋转，靠近中心的曲线更密、颜色更深，外围流线颜色更亮。由于图中没有单独标注速度色条，报告解读时应说明颜色编码的具体变量，避免只凭颜色判断数值。</p></section>
+    </div></div>
   </article>
 
-
   <article class="chart-card" id="fig-8-3">
-    <header class="chart-head">
-      <span class="chart-no">图 8-3</span>
-      <h3>漏斗图 / 桑基图 / 树状图 / 华夫饼图 / 人口金字塔（任选其一）</h3>
-    </header>
+    <header class="chart-head"><span class="chart-no">图 8-3</span><h3>股票收益率波动：棉棒图</h3></header>
     <figure class="chart-figure">
-      <div class="chart-frame">
-        <img class="chart-img" src="images/ch8-3.png" alt="图 8-3 占位图：漏斗图 / 桑基图 / 树状图 / 华夫饼图 / 人口金字塔（任选其一）"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch8-3.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch8-3.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
-      </div>
-      <figcaption class="chart-caption">图 8-3　【请替换：图题，如“用户转化漏斗图”或“人口金字塔图”】</figcaption>
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-3_stem_stock_return.png" alt="图 8-3　股票收益率波动棉棒图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-3　练习 3：股票收益率波动（棉棒图）</figcaption>
     </figure>
-    <div class="chart-body">
-      <div class="report-grid">
-        <section class="report-item report-data">
-          <h4>① 数据与场景</h4>
-          <p>【请替换：各环节 / 各层级数值、单位与来源；漏斗环节顺序或金字塔年龄分组】</p>
-        </section>
-        <section class="report-item report-reason">
-          <h4>② 选型理由</h4>
-          <p>【请替换：所选图表表达的是流程转化、流量流向、层级结构还是构成占比；为什么它比饼图 / 柱形图更合适】</p>
-        </section>
-        <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# 漏斗：按环节宽度绘制梯形 / 条形；桑基：matplotlib.sankey.Sankey
-# 树状：可结合 networkx 等；华夫饼：用方格矩形按比例填充
-# 人口金字塔：左右两组横向条形图（男 / 女）</code></pre>
-        </section>
-        <section class="report-item report-effect">
-          <h4>④ 效果解读</h4>
-          <p>【请替换：各环节 / 层级数值与宽度是否成比例；转化 / 占比是否可读；图表是否准确服务于要表达的问题】</p>
-        </section>
-      </div>
-    </div>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>横轴为第 1 至第 10 天，纵轴为收益率（%）。图中蓝色方形标记对应每日收益率，灰色竖线从 0 轴延伸到数值位置，红色虚线为 0 收益基准。可见第 8 天收益最高，约 3.5%；第 9 天最低，约 -2.0%。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>棉棒图适合展示一组离散时间点相对基准线的正负偏离。竖线和端点标记既能保留数值位置，又比柱状图更轻量，便于观察波动方向和幅度。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import matplotlib.pyplot as plt
+
+days = list(range(1, 11))
+returns = [1.2, -0.5, 0.8, 2.3, -1.5, -0.2, 1.0, 3.5, -2.0, 0.0]
+
+fig, ax = plt.subplots(figsize=(10, 7))
+markerline, stemlines, baseline = ax.stem(
+    days, returns, basefmt='r--', linefmt='gray', markerfmt='bs'
+)
+plt.setp(markerline, markersize=12)
+plt.setp(baseline, linewidth=2.5)
+ax.axhline(0, color='red', linestyle='--', linewidth=2)
+ax.set_xlabel('天数')
+ax.set_ylabel('收益率（%）')
+ax.set_xticks(days)
+ax.set_ylim(-2.3, 3.8)
+ax.grid(axis='y', alpha=0.3)
+ax.set_title('练习3：股票收益率波动（棉棒图）')
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>0 轴上方表示正收益，下方表示负收益。第 4、8 天出现明显正向波动，第 5、9 天出现明显负向波动。该图适合快速比较每日收益偏离，但不适合表达连续趋势，若要强调走势可叠加折线。</p></section>
+    </div></div>
+  </article>
+
+  <article class="chart-card" id="fig-8-4">
+    <header class="chart-head"><span class="chart-no">图 8-4</span><h3>员工技能培训考核：哑铃图</h3></header>
+    <figure class="chart-figure">
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-4_dumbbell_training.png" alt="图 8-4　员工技能培训考核哑铃图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-4　练习 4：员工技能培训考核（哑铃图）</figcaption>
+    </figure>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>纵轴为张三、李四、王五、赵六、孙七 5 名员工，横轴为考核分数。灰色圆点表示培训前，绿色圆点表示培训后；连线表示同一员工前后分数变化。孙七从约 65 分提升到 90 分，王五从约 55 分提升到 88 分。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>哑铃图擅长比较同一对象在两个时间点或两种状态下的数值差异。相比两根并排条形，连线能直接显示变化幅度，尤其适合培训前后、治疗前后、区域对比等场景。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import matplotlib.pyplot as plt
+
+names = ['张三', '李四', '王五', '赵六', '孙七']
+before = [60, 72, 55, 80, 65]
+after = [85, 75, 88, 82, 90]
+y = range(len(names))
+
+fig, ax = plt.subplots(figsize=(10, 7))
+for yi, b, a in zip(y, before, after):
+    color = '#ff3333' if a - b >= 10 else '#9ed8f5'
+    ax.plot([b, a], [yi, yi], color=color, linewidth=5, zorder=1)
+
+ax.scatter(before, y, color='gray', s=180, label='培训前', zorder=2)
+ax.scatter(after, y, color='green', s=180, label='培训后', zorder=2)
+ax.set_yticks(list(y))
+ax.set_yticklabels(names)
+ax.set_xlabel('考核分数')
+ax.set_xlim(53, 92)
+ax.grid(axis='x', alpha=0.3)
+ax.legend(loc='upper left')
+ax.set_title('练习4：员工技能培训考核（哑铃图）')
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>所有员工培训后分数均不低于培训前，其中孙七和王五的连线最长，提升最明显；赵六和李四的提升幅度较小。红色长线与浅蓝色短线区分了较大和较小的变化幅度。</p></section>
+    </div></div>
+  </article>
+
+  <article class="chart-card" id="fig-8-5">
+    <header class="chart-head"><span class="chart-no">图 8-5</span><h3>新产品发布流程：甘特图</h3></header>
+    <figure class="chart-figure">
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-5_gantt_product_release.png" alt="图 8-5　新产品发布流程甘特图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-5　练习 5：新产品发布流程（甘特图）</figcaption>
+    </figure>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>纵轴为市场调研、产品设计、原型开发、内部测试、正式发布 5 个阶段；横轴为项目天数。各阶段持续时间分别为 4、5、10、7、2 天，开始时间依次约为第 0、5、10、20、28 天。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>甘特图用横向条表示任务开始时间、持续时间和结束时间，适合项目排期与进度管理。它能直观展示任务是否串行、是否存在等待以及各阶段的时间长度。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import matplotlib.pyplot as plt
+
+tasks = ['市场调研', '产品设计', '原型开发', '内部测试', '正式发布']
+starts = [0, 5, 10, 20, 28]
+durations = [4, 5, 10, 7, 2]
+y = list(range(len(tasks)))[::-1]
+
+fig, ax = plt.subplots(figsize=(11, 7))
+for yi, start, dur, task in zip(y, starts, durations, tasks):
+    ax.barh(yi, dur, left=start, height=0.55,
+            color='#2ca02c', edgecolor='black')
+    ax.text(start + dur / 2, yi, f'{dur}天',
+            va='center', ha='center', color='white', fontsize=15)
+
+ax.set_yticks(y)
+ax.set_yticklabels(tasks, fontsize=15)
+ax.set_xlabel('项目天数', fontsize=15)
+ax.set_xlim(0, 31)
+ax.set_xticks([5, 10, 15, 20, 25, 30])
+ax.grid(axis='x', linestyle='--', alpha=0.5)
+ax.set_title('练习5：新产品发布流程（甘特图）', fontsize=18)
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>市场调研结束后产品设计开始，产品设计结束后原型开发开始，原型开发结束后进入内部测试，最后正式发布。原型开发持续 10 天，是本流程中耗时最长的阶段。</p></section>
+    </div></div>
+  </article>
+
+  <article class="chart-card" id="fig-8-6">
+    <header class="chart-head"><span class="chart-no">图 8-6</span><h3>城市人口结构：人口金字塔</h3></header>
+    <figure class="chart-figure">
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-6_population_pyramid.png" alt="图 8-6　城市人口结构人口金字塔" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-6　练习 6：城市人口结构（人口金字塔）</figcaption>
+    </figure>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>年龄组包括 0-19、20-29、30-39、40-49、50+。左侧蓝色条表示男性人口，右侧玫红色条表示女性人口，单位为万人；横轴左右均显示正数刻度，实际绘制时男性数值取负。30-39 岁和 20-29 岁人口条较长。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>人口金字塔是双向水平条形图，能够同时比较年龄结构和性别结构。左右对称的布局便于观察同一年龄组男女数量差异以及不同年龄段的人口规模。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import matplotlib.pyplot as plt
+
+ages = ['0-19', '20-29', '30-39', '40-49', '50+']
+male = [10, 35, 40, 20, 15]
+female = [9, 30, 38, 18, 16]
+y = range(len(ages))
+
+fig, ax = plt.subplots(figsize=(10, 7))
+ax.barh(y, [-v for v in male], color='#639bff', label='男性')
+ax.barh(y, female, color='#cc6699', label='女性')
+ax.axvline(0, color='black', linewidth=1)
+ax.set_yticks(list(y))
+ax.set_yticklabels(ages, fontsize=15)
+ax.set_xticks([-40, -30, -20, -10, 0, 10, 20, 30, 40])
+ax.set_xticklabels(['40', '30', '20', '10', '0', '10', '20', '30', '40'])
+ax.set_xlabel('人口数量（万人）', fontsize=15)
+ax.legend(loc='upper right', fontsize=15)
+ax.set_title('练习6：城市人口结构（人口金字塔）', fontsize=18)
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>20-39 岁年龄组的条形最长，说明该城市模拟人口中青壮年占比较高；0-19 岁和 50+ 组相对较短。该图使用的是练习数据，不能作为真实城市人口统计结论。</p></section>
+    </div></div>
+  </article>
+
+  <article class="chart-card" id="fig-8-7">
+    <header class="chart-head"><span class="chart-no">图 8-7</span><h3>2023 Q4 销售转化：漏斗图</h3></header>
+    <figure class="chart-figure">
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-7_funnel_sales.png" alt="图 8-7　2023 Q4销售转化漏斗图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-7　练习 7：2023 Q4 销售转化（漏斗图 - 百分比展示）</figcaption>
+    </figure>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>销售流程依次为潜在客户、初步沟通、方案演示、商务谈判、赢单，占比分别为 100.0%、50.0%、20.0%、10.0%、4.0%。橙色梯形条从上到下逐渐变窄，灰色虚线连接相邻阶段端点。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>漏斗图适合展示用户或客户在连续转化环节中的流失。条宽与阶段占比对应，能够快速定位转化率下降最明显的环节。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon
+
+stages = ['潜在客户', '初步沟通', '方案演示', '商务谈判', '赢单']
+values = [100, 50, 20, 10, 4]
+y_pos = list(range(len(stages)))[::-1]
+max_width = 100
+height = 0.55
+
+fig, ax = plt.subplots(figsize=(12, 8))
+for i, (stage, value, y) in enumerate(zip(stages, values, y_pos)):
+    top_w = value if i == 0 else values[i - 1]
+    bottom_w = value
+    points = [
+        ((max_width - top_w) / 2, y + height / 2),
+        ((max_width + top_w) / 2, y + height / 2),
+        ((max_width + bottom_w) / 2, y - height / 2),
+        ((max_width - bottom_w) / 2, y - height / 2),
+    ]
+    ax.add_patch(Polygon(points, closed=True, facecolor='#ffb333',
+                         edgecolor='gray', linewidth=1.5))
+    ax.text(max_width / 2, y, f'{value:.1f}%',
+            ha='center', va='center', color='white', fontsize=16)
+    ax.text((max_width - top_w) / 2 - 3, y, stage,
+            ha='right', va='center', fontsize=16)
+
+ax.set_xlim(-25, 105)
+ax.set_ylim(-0.7, len(stages) - 0.3)
+ax.axis('off')
+ax.set_title('练习7：2023 Q4 销售转化（漏斗图 - 百分比展示）', fontsize=18)
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>从潜在客户到初步沟通保留 50%，初步沟通到方案演示由 50% 降至 20%，方案演示到商务谈判降至 10%，最终赢单为 4%。初步沟通后的流失较明显，可作为销售流程优化的观察点。</p></section>
+    </div></div>
+  </article>
+
+  <article class="chart-card" id="fig-8-8">
+    <header class="chart-head"><span class="chart-no">图 8-8</span><h3>家庭月度收支流向：桑基图</h3></header>
+    <figure class="chart-figure">
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-8_sankey_household.png" alt="图 8-8　家庭月度收支流向桑基图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-8　练习 8：家庭月度收支流向（桑基图）</figcaption>
+    </figure>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>收入端包括工资 10000 和奖金 2000，合计 12000；支出与储蓄端包括餐饮 3000、交通 1000、房租 4000、储蓄 4000，合计 12000。蓝色流带宽度表示金额大小。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>桑基图用于展示能量、资金、用户或物料在节点之间的流动。流带宽度与流量成比例，能够同时表达来源、去向和数量，比多个饼图更适合表现收支结构。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import matplotlib.pyplot as plt
+from matplotlib.sankey import Sankey
+
+fig = plt.figure(figsize=(12, 8))
+ax = fig.add_subplot(1, 1, 1, xticks=[], yticks=[])
+sankey = Sankey(ax=ax, unit='', scale=0.0001, offset=0.2,
+                head_angle=160, format='%.0f')
+sankey.add(
+    flows=[10000, 2000, -3000, -1000, -4000, -4000],
+    labels=['工资', '奖金', '餐饮', '交通', '房租', '储蓄'],
+    orientations=[0, 1, 1, 1, 0, -1],
+    facecolor='#8fb8e8', edgecolor='#444444'
+)
+diagrams = sankey.finish()
+for d in diagrams:
+    d.text.set_fontsize(15)
+ax.set_title('练习8：家庭月度收支流向（桑基图）', fontsize=18)
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>工资是最主要的资金来源，房租和储蓄是较大的去向，餐饮次之，交通支出相对较小。桑基图要求流入总量与流出总量平衡，本例收入合计与支出、储蓄合计均为 12000。</p></section>
+    </div></div>
+  </article>
+
+  <article class="chart-card" id="fig-8-9">
+    <header class="chart-head"><span class="chart-no">图 8-9</span><h3>商品相似度聚类：树状图</h3></header>
+    <figure class="chart-figure">
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-9_dendrogram_products.png" alt="图 8-9　商品相似度聚类树状图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-9　练习 9：商品相似度聚类（树状图）</figcaption>
+    </figure>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>横轴为商品 A、B、C、D、E、F，纵轴为欧氏距离（相似度），范围 0 至 120。商品 E 与 D 先在约 18 的距离合并，随后与商品 B 在约 26 合并；商品 F 与 A 在约 31 合并，商品 C 与左侧类群在约 71 合并，最后两大类在约 118 合并。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>树状图用于展示层次聚类结果。纵轴合并高度表示类间距离，距离越小说明对象越相似；通过观察不同高度的横线，可以判断应划分为多少个簇。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from scipy.cluster.hierarchy import linkage, dendrogram
+from scipy.spatial.distance import pdist
+
+# 示例特征矩阵；正式使用时应替换为本人商品特征数据
+X = np.array([
+    [1.0, 2.0, 3.0],   # 商品A
+    [5.0, 4.0, 2.0],   # 商品B
+    [7.0, 6.0, 5.0],   # 商品C
+    [4.8, 3.8, 2.2],   # 商品D
+    [4.5, 3.6, 2.1],   # 商品E
+    [1.2, 2.2, 2.8],   # 商品F
+])
+labels = ['商品A', '商品B', '商品C', '商品D', '商品E', '商品F']
+
+Z = linkage(pdist(X, metric='euclidean'), method='average')
+fig, ax = plt.subplots(figsize=(11, 7))
+dendrogram(Z, labels=labels, ax=ax, color_threshold=35)
+ax.set_ylabel('欧氏距离（相似度）', fontsize=15)
+ax.set_title('练习9：商品相似度聚类（树状图）', fontsize=18)
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>商品 E、D、B 形成一个较近的类群，商品 F、A 形成另一个较近的类群，商品 C 与左侧类群的距离较大。需要注意：页面中的合并高度来自 PDF 图形目视读取，若有原始数据和链接矩阵，应替换示例特征并重新运行核对。</p></section>
+    </div></div>
+  </article>
+
+  <article class="chart-card" id="fig-8-10">
+    <header class="chart-head"><span class="chart-no">图 8-10</span><h3>大学生课余时间分配：华夫饼图</h3></header>
+    <figure class="chart-figure">
+      <div class="chart-frame"><img class="chart-img" src="images/chapter8/fig8-10_waffle_time.png" alt="图 8-10　大学生课余时间分配华夫饼图" loading="lazy"></div>
+      <figcaption class="chart-caption">图 8-10　练习 10：大学生课余时间分配（华夫饼图）</figcaption>
+    </figure>
+    <div class="chart-body"><div class="report-grid">
+      <section class="report-item report-data"><h4>① 数据与场景</h4><p>华夫饼图由 5 行、20 列共 100 个方格组成。社团活动为橙色 30 格，兼职为绿色 20 格，自习为蓝色 40 格，娱乐为紫色 10 格，分别对应 30%、20%、40%、10%。</p></section>
+      <section class="report-item report-reason"><h4>② 选型理由</h4><p>华夫饼图用方格数量表示比例，比饼图更便于逐格计数和比较，尤其适合展示百分比构成。颜色分区清晰，也适合在网页和报告中作为轻量信息图。</p></section>
+      <section class="report-item report-code"><h4>③ 核心代码（根据导出图整理的实现要点）</h4><pre><code>import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+
+categories = ['社团活动', '兼职', '自习', '娱乐']
+values = [30, 20, 40, 10]
+colors = ['#ff9900', '#4caf50', '#2196f3', '#9c27b0']
+rows, cols = 5, 20
+
+fig, ax = plt.subplots(figsize=(14, 6))
+idx = 0
+for value, color, label in zip(values, colors, categories):
+    for _ in range(value):
+        r, c = divmod(idx, cols)
+        ax.add_patch(Rectangle((c, rows - 1 - r), 0.9, 0.9,
+                               facecolor=color, edgecolor='white'))
+        idx += 1
+
+ax.set_xlim(0, cols)
+ax.set_ylim(0, rows)
+ax.set_aspect('equal')
+ax.axis('off')
+ax.set_title('练习10：大学生课余时间分配（华夫饼图）', fontsize=18)
+ax.legend([Rectangle((0, 0), 1, 1, color=c) for c in colors],
+          categories, loc='lower left', bbox_to_anchor=(0, -0.18),
+          ncol=4, fontsize=16, frameon=True)
+plt.tight_layout()
+plt.show()</code></pre></section>
+      <section class="report-item report-effect"><h4>④ 效果解读</h4><p>自习所占方格最多，达到 40%；社团活动次之，为 30%；兼职为 20%；娱乐为 10%。每个方格代表 1%，因此读者可以直接通过计数核对比例。</p></section>
+    </div></div>
   </article>
 
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="section-head"><h2>本章问题与解决记录</h2></div>
   <div class="card">
-    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <p>本章图表类型较多，制作时重点处理了连续场、向量场、双向条形、流程和流向图的坐标与编码问题。以下记录可用于书面报告“问题与解决”部分；提交前应结合本人实际操作再核对。</p>
     <table class="problem-table">
       <thead>
         <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
@@ -206,15 +428,15 @@
       <tbody>
         <tr>
           <td>1</td>
-          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
-          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
-          <td><span class="ph">图 8-__</span></td>
+          <td>等高线标签容易重叠，流线图的箭头和颜色含义不清楚；人口金字塔左侧负刻度会让读者误读。</td>
+          <td>使用 ax.clabel(inline=True) 让等值线标签嵌入线条；streamplot 同时传入颜色数组并增加密度和箭头大小；人口金字塔将男性数据取负绘制，再用 set_xticklabels 把左侧刻度显示为正数，并添加 0 轴竖线。</td>
+          <td>图 8-1、图 8-2、图 8-6</td>
         </tr>
         <tr>
           <td>2</td>
-          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
-          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
-          <td><span class="ph">图 8-__</span></td>
+          <td>甘特图、漏斗图、桑基图和树状图不能直接用普通柱形图表达；桑基图还要求流入流出总量平衡，树状图依赖层次聚类结果。</td>
+          <td>甘特图用 barh 的 left 参数设置开始时间；漏斗图用 Polygon 绘制逐层变窄的梯形；桑基图使用 matplotlib.sankey.Sankey 并保证 flows 正负合计为 0；树状图使用 scipy.cluster.hierarchy.linkage 和 dendrogram 生成合并层级。</td>
+          <td>图 8-5、图 8-7、图 8-8、图 8-9</td>
         </tr>
       </tbody>
     </table>
@@ -225,9 +447,9 @@
   <div class="notice">
     <strong>书面报告对应检查（本章）：</strong>
     <ul>
-      <li>本章每一幅图（图 8-1 至图 8-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
-      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
-      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+      <li>本章 10 幅图（图 8-1 至图 8-10）在报告中均应有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>图 8-1、图 8-2、图 8-9 等图包含模拟数据或示例特征；报告中必须如实说明，不能把模拟结果写成真实统计结论。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面。</li>
     </ul>
   </div>
 </section>
@@ -238,18 +460,17 @@
     <span class="pager-title">第 7 章</span>
   </a>
   <a class="pager-next" href="index.html">
-    <span class="pager-label">下一页</span>
-    <span class="pager-title">返回首页</span>
+    <span class="pager-label">返回</span>
+    <span class="pager-title">网站首页</span>
   </a>
 </nav>
 </main>
 <footer class="site-footer">
   <div class="container">
-    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
-    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript），图表素材来自本人课程练习导出的 Matplotlib 图形。</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
-
