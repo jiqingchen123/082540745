@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2章 使用 matplotlib 绘制基础图表｜《数据可视化》课程网站</title>
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="chapter2">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">数</span><span class="brand-text">数据可视化 · 个人课程网站</span></a>
+    <nav class="site-nav" aria-label="章节导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="chapter2.html" data-nav="chapter2" class="active">第2章</a>
+      <a href="chapter3.html" data-nav="chapter3">第3章</a>
+      <a href="chapter4.html" data-nav="chapter4">第4章</a>
+      <a href="chapter5.html" data-nav="chapter5">第5章</a>
+      <a href="chapter6.html" data-nav="chapter6">第6章</a>
+      <a href="chapter7.html" data-nav="chapter7">第7章</a>
+      <a href="chapter8.html" data-nav="chapter8">第8章</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<!--
+  第 2 章页面（骨架）。替换要点：
+  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
+  2. 每幅图表：替换 images/ch2-*.png 图片、图题、四项说明与核心代码；
+  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 2-1 等）保持一致。
+-->
+<nav class="breadcrumb" aria-label="面包屑">
+  <a href="index.html">首页</a> &nbsp;/&nbsp; 第 2 章
+</nav>
+
+<section class="chapter-hero">
+  <h1>第 2 章　使用 matplotlib 绘制基础图表</h1>
+  <p class="ch-sub">柱形图、条形图、箱形图、折线图、直方图、饼图、散点图（气泡图）、堆积面积图、误差棒图、雷达图等基础图表的适用场景与选型依据。</p>
+  <div class="knowledge-block">
+    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <div class="ph-block">
+      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
+      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 2-1 至图 2-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+    </div>
+    <div class="knowledge-points">
+      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <ul>
+<li>柱形图、条形图：比较不同类别之间的数值大小；条形图更适合类别名称较长或类别较多的情况。</li>
+<li>折线图：展示随时间或有序类别变化的趋势；直方图：展示连续数据的分布；箱形图：展示中位数、四分位与异常值。</li>
+<li>饼图：展示构成占比（类别不宜过多）；散点图（气泡图）：展示两个（或三个）变量之间的关系。</li>
+<li>堆积面积图：同时展示总量与各部分构成随时间的变化；误差棒图：展示均值与误差范围；雷达图：多维度综合对比。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="charts">
+  <div class="section-head">
+    <h2>本章图表（3 幅占位）</h2>
+    <span class="section-tip">点击图片可放大查看</span>
+  </div>
+
+  <article class="chart-card" id="fig-2-1">
+    <header class="chart-head">
+      <span class="chart-no">图 2-1</span>
+      <h3>柱形图 / 条形图（分类比较）</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/ch2-1.png" alt="图 2-1 占位图：柱形图 / 条形图（分类比较）"
+             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
+        <div class="img-placeholder" role="img" aria-label="图片占位：ch2-1.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p class="ph-title">替换为你的图片</p>
+          <p class="ph-file">images/ch2-1.png</p>
+          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
+        </div>
+      </div>
+      <figcaption class="chart-caption">图 2-1　【请替换：图题，如“某班学生成绩分段人数柱形图”】</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>【请替换：数据是什么、来自哪里（自选 / 构造 / 课堂数据须注明）、要表达什么问题】</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>【请替换：为什么选柱形图（或条形图）；它对应比较、分布、构成、联系中的哪一类数据关系；与折线图、饼图等相比优势何在】</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
+          <pre><code># 【请替换：粘贴你本人实现该图的核心代码（不必抄录全部代码），以下仅为 API 提示】
+import matplotlib.pyplot as plt
+# plt.bar(x, height)        # 垂直柱形图
+# plt.barh(y, width)       # 水平条形图
+# plt.title(&#x27;...&#x27;); plt.xlabel(&#x27;...&#x27;); plt.ylabel(&#x27;...&#x27;)
+# plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>【请替换：图表呈现了什么规律或结论（如哪一类最高、差距多大）；读者能从中读出什么；结论须与你的真实数据一致】</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="chart-card" id="fig-2-2">
+    <header class="chart-head">
+      <span class="chart-no">图 2-2</span>
+      <h3>折线图（变化趋势）</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/ch2-2.png" alt="图 2-2 占位图：折线图（变化趋势）"
+             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
+        <div class="img-placeholder" role="img" aria-label="图片占位：ch2-2.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p class="ph-title">替换为你的图片</p>
+          <p class="ph-file">images/ch2-2.png</p>
+          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
+        </div>
+      </div>
+      <figcaption class="chart-caption">图 2-2　【请替换：图题，如“某指标随月份变化的折线图”】</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>【请替换：数据是什么、来自哪里、时间或顺序维度是什么、要表达什么问题】</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>【请替换：为什么选折线图；它如何表达趋势与波动；与柱形图相比在表达连续变化上的优势】</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
+          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
+# plt.plot(x, y, marker=&#x27;o&#x27;, linewidth=2)
+# plt.xticks(rotation=45)   # 类别标签较长时旋转
+# plt.grid(True, linestyle=&#x27;--&#x27;, alpha=0.5)
+# plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>【请替换：趋势是上升、下降还是波动；有无拐点或异常点；图表说明了什么问题】</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="chart-card" id="fig-2-3">
+    <header class="chart-head">
+      <span class="chart-no">图 2-3</span>
+      <h3>散点图 / 气泡图（相关关系）</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/ch2-3.png" alt="图 2-3 占位图：散点图 / 气泡图（相关关系）"
+             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
+        <div class="img-placeholder" role="img" aria-label="图片占位：ch2-3.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p class="ph-title">替换为你的图片</p>
+          <p class="ph-file">images/ch2-3.png</p>
+          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
+        </div>
+      </div>
+      <figcaption class="chart-caption">图 2-3　【请替换：图题，如“学习时长与成绩的散点图（气泡大小表示样本量）”】</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>【请替换：横纵轴分别是什么变量、气泡大小（若有）代表什么、数据来源与样本量】</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>【请替换：为什么选散点图（气泡图）；它对应联系类数据关系；与折线图、柱形图相比为何更适合看相关关系】</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
+          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
+# plt.scatter(x, y, s=sizes, c=colors, alpha=0.6, edgecolors=&#x27;white&#x27;)
+# plt.xlabel(&#x27;...&#x27;); plt.ylabel(&#x27;...&#x27;)
+# plt.colorbar()            # 若用颜色映射表示第三变量
+# plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>【请替换：点的分布是否呈现正相关 / 负相关 / 无明显关系；有无离群点；不要把相关直接说成因果】</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="card">
+    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <table class="problem-table">
+      <thead>
+        <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
+          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
+          <td><span class="ph">图 2-__</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
+          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
+          <td><span class="ph">图 2-__</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="notice">
+    <strong>书面报告对应检查（本章）：</strong>
+    <ul>
+      <li>本章每一幅图（图 2-1 至图 2-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
+      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager" aria-label="章节翻页">
+  <a class="pager-prev" href="index.html">
+    <span class="pager-label">上一页</span>
+    <span class="pager-title">返回首页</span>
+  </a>
+  <a class="pager-next" href="chapter3.html">
+    <span class="pager-label">下一页</span>
+    <span class="pager-title">第 3 章</span>
+  </a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
+    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+

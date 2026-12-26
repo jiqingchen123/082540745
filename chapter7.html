@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第7章 绘制 3D 图表和统计地图｜《数据可视化》课程网站</title>
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="chapter7">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">数</span><span class="brand-text">数据可视化 · 个人课程网站</span></a>
+    <nav class="site-nav" aria-label="章节导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="chapter2.html" data-nav="chapter2">第2章</a>
+      <a href="chapter3.html" data-nav="chapter3">第3章</a>
+      <a href="chapter4.html" data-nav="chapter4">第4章</a>
+      <a href="chapter5.html" data-nav="chapter5">第5章</a>
+      <a href="chapter6.html" data-nav="chapter6">第6章</a>
+      <a href="chapter7.html" data-nav="chapter7" class="active">第7章</a>
+      <a href="chapter8.html" data-nav="chapter8">第8章</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<!--
+  第 7 章页面（骨架）。替换要点：
+  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
+  2. 每幅图表：替换 images/ch7-*.png 图片、图题、四项说明与核心代码；
+  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 7-1 等）保持一致。
+-->
+<nav class="breadcrumb" aria-label="面包屑">
+  <a href="index.html">首页</a> &nbsp;/&nbsp; 第 7 章
+</nav>
+
+<section class="chapter-hero">
+  <h1>第 7 章　绘制 3D 图表和统计地图</h1>
+  <p class="ch-sub">三维图表、动画与统计地图的绘制方法，重点说明三维视角、投影等设置与场景局限。</p>
+  <div class="knowledge-block">
+    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <div class="ph-block">
+      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
+      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 7-1 至图 7-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+    </div>
+    <div class="knowledge-points">
+      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <ul>
+<li>三维图表：plot_surface（曲面）、plot_wireframe（线框）、scatter3D（三维散点）、plot3D（三维折线）等；视角由 view_init 的 elev / azim 控制。</li>
+<li>动画：FuncAnimation 按帧更新数据或视角，可保存为 GIF / MP4（需相应写入器）。</li>
+<li>统计地图：将统计量映射到地理区域（如 choropleth 分级填色）；注意地图投影、边界数据来源与比例尺。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="charts">
+  <div class="section-head">
+    <h2>本章图表（3 幅占位）</h2>
+    <span class="section-tip">点击图片可放大查看</span>
+  </div>
+
+  <article class="chart-card" id="fig-7-1">
+    <header class="chart-head">
+      <span class="chart-no">图 7-1</span>
+      <h3>三维曲面 / 三维散点</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/ch7-1.png" alt="图 7-1 占位图：三维曲面 / 三维散点"
+             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
+        <div class="img-placeholder" role="img" aria-label="图片占位：ch7-1.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p class="ph-title">替换为你的图片</p>
+          <p class="ph-file">images/ch7-1.png</p>
+          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
+        </div>
+      </div>
+      <figcaption class="chart-caption">图 7-1　【请替换：图题，如“二元函数三维曲面图”】</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>【请替换：x / y / z 三个变量的含义、网格数据来源（构造函数或真实数据）】</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>【请替换：为什么需要三维表达；视角 elev / azim 如何影响可读性；三维图在什么情况下反而不如二维等高线】</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
+          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
+# from mpl_toolkits.mplot3d import Axes3D
+# ax = fig.add_subplot(111, projection=&#x27;3d&#x27;)
+# ax.plot_surface(X, Y, Z, cmap=&#x27;viridis&#x27;, alpha=0.8)
+# ax.view_init(elev=30, azim=-60)</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>【请替换：三维视角下能否看清曲面 / 点的分布；是否存在遮挡；颜色映射是否与 z 值一致】</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="chart-card" id="fig-7-2">
+    <header class="chart-head">
+      <span class="chart-no">图 7-2</span>
+      <h3>动画（FuncAnimation）</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/ch7-2.png" alt="图 7-2 占位图：动画（FuncAnimation）"
+             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
+        <div class="img-placeholder" role="img" aria-label="图片占位：ch7-2.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p class="ph-title">替换为你的图片</p>
+          <p class="ph-file">images/ch7-2.png</p>
+          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
+        </div>
+      </div>
+      <figcaption class="chart-caption">图 7-2　【请替换：图题，如“数据随时间变化的动画帧（可在网站中放 GIF / 视频截图）”】</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>【请替换：动画每一帧的数据、帧数与时间间隔；动画表达的变化过程】</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>【请替换：为什么用动画表达动态过程；帧速与画布大小如何设置；网站上以什么形式展示（GIF / 视频 / 关键帧截图）】</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
+          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
+# from matplotlib.animation import FuncAnimation
+# def update(frame):
+#     line.set_data(x, y[frame])
+#     return line,
+# ani = FuncAnimation(fig, update, frames=range(n), interval=200)
+# ani.save(&#x27;animation.gif&#x27;, writer=&#x27;pillow&#x27;)</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>【请替换：动画是否准确呈现变化过程；若网站只放截图，截图是否能代表关键帧；注意不要把动画文件当作静态图占位】</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="chart-card" id="fig-7-3">
+    <header class="chart-head">
+      <span class="chart-no">图 7-3</span>
+      <h3>统计地图（可选，未完成可省略）</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/ch7-3.png" alt="图 7-3 占位图：统计地图（可选，未完成可省略）"
+             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
+        <div class="img-placeholder" role="img" aria-label="图片占位：ch7-3.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p class="ph-title">替换为你的图片</p>
+          <p class="ph-file">images/ch7-3.png</p>
+          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
+        </div>
+      </div>
+      <figcaption class="chart-caption">图 7-3　【请替换：图题，如“某地区指标分级填色统计地图”】</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>【请替换：地理区域、指标数值、边界数据来源（如公开 GeoJSON / 地图库）与年份】</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>【请替换：为什么用地图表达区域差异；分级颜色如何选择；投影与边界是否准确；若课程未要求可只保留前两幅，不要虚构地图】</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
+          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
+# 示例思路：读取区域边界数据 -&gt; 合并指标 -&gt; 按分级填色 -&gt; 标注图例
+# ax.set_axis_off(); ax.set_title(&#x27;...&#x27;)
+# 具体库与接口以你本人实际使用的为准</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>【请替换：颜色深浅是否与指标高低对应；区域名称 / 图例是否完整；地图是否标注数据年份与来源】</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="card">
+    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <table class="problem-table">
+      <thead>
+        <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
+          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
+          <td><span class="ph">图 7-__</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
+          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
+          <td><span class="ph">图 7-__</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="notice">
+    <strong>书面报告对应检查（本章）：</strong>
+    <ul>
+      <li>本章每一幅图（图 7-1 至图 7-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
+      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager" aria-label="章节翻页">
+  <a class="pager-prev" href="chapter6.html">
+    <span class="pager-label">上一页</span>
+    <span class="pager-title">第 6 章</span>
+  </a>
+  <a class="pager-next" href="chapter8.html">
+    <span class="pager-label">下一页</span>
+    <span class="pager-title">第 8 章</span>
+  </a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
+    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+

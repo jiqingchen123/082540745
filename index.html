@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首页｜《数据可视化》课程网站</title>
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">数</span><span class="brand-text">数据可视化 · 个人课程网站</span></a>
+    <nav class="site-nav" aria-label="章节导航">
+      <a href="index.html" data-nav="home" class="active">首页</a>
+      <a href="chapter2.html" data-nav="chapter2">第2章</a>
+      <a href="chapter3.html" data-nav="chapter3">第3章</a>
+      <a href="chapter4.html" data-nav="chapter4">第4章</a>
+      <a href="chapter5.html" data-nav="chapter5">第5章</a>
+      <a href="chapter6.html" data-nav="chapter6">第6章</a>
+      <a href="chapter7.html" data-nav="chapter7">第7章</a>
+      <a href="chapter8.html" data-nav="chapter8">第8章</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<!--
+  首页（骨架）替换要点：
+  1. 顶部 Hero 区：班级、姓名、学号、网站地址全部替换为真实信息；
+  2. “网站设计思路”区块：填写主题、页面结构、导航方式、风格配色；
+  3. 章节卡片：确认 7 个章节链接与实际文件一致；
+  4. 上线后把真实网址填入“网站地址”，报告首页必须注明该地址，且地址须含学号。
+-->
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">湖北民族大学 2026 年秋季学期 ·《数据可视化》课程</span>
+    <h1>《数据可视化》个人课程网站</h1>
+    <p class="subtitle">系统展示第 2–8 章 matplotlib 可视化内容 · 纯静态网站骨架（占位内容待替换为本人真实作品）</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">班级</span><span class="meta-value">【请替换：班级】</span></div>
+      <div class="meta-item"><span class="meta-label">姓名</span><span class="meta-value">【请替换：姓名】</span></div>
+      <div class="meta-item"><span class="meta-label">学号</span><span class="meta-value">【请替换：学号】</span></div>
+      <div class="meta-item"><span class="meta-label">网站地址</span><span class="meta-value">【请替换：上线后填写完整网址】</span></div>
+    </div>
+    <div class="hero-url">
+      <strong>报告首页必须注明本人网站访问地址：</strong>上线后把网址填到上方“网站地址”，例如
+      <code>https://你的用户名.github.io/学号/</code>（GitHub Pages）或
+      <code>https://你的用户名.gitee.io/学号/</code>（Gitee Pages）。
+      <strong>主页地址须包含本人学号</strong>，否则按零分处理。
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>网站总体设计思路</h2><span class="section-tip">报告第 1 部分对应内容</span></div>
+  <div class="card">
+    <div class="ph-block">
+      <p class="ph-title">【请替换：网站的主题与整体设计思路】</p>
+      <p>例如：本网站围绕《数据可视化》课程第 2–8 章内容，按章节组织本人使用 matplotlib 完成的图表，目标是让批改老师能按章节逐图核对数据、选型、代码与效果解读。</p>
+    </div>
+    <div class="ph-block">
+      <p class="ph-title">【请替换：页面结构（首页与各章页面的组织方式）】</p>
+      <p>首页展示个人信息、设计思路与第 2–8 章导航卡片；每个章节页统一包含本章知识主线、图表卡片（图片 + 图题 + 说明 + 四项报告要素）与问题记录。</p>
+    </div>
+    <div class="ph-block">
+      <p class="ph-title">【请替换：导航方式、整体风格与配色考虑】</p>
+      <p>顶部吸顶导航在 8 个页面间切换并高亮当前章节；采用学术清爽的蓝白配色、卡片式布局与响应式栅格，保证电脑与手机均可阅读；图片支持点击放大。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>第 2–8 章导航</h2><span class="section-tip">共 7 个章节页</span></div>
+  <div class="chapter-grid">
+
+    <a class="chapter-card" href="chapter2.html">
+      <span class="ch-no">第 2 章</span>
+      <h3>使用 matplotlib 绘制基础图表</h3>
+      <p>柱形图、条形图、箱形图、折线图、直方图、饼图、散点图（气泡图）、堆积面积图、误差棒图、雷达图等基础图表的适用场景与选型依据。</p>
+      <span class="ch-go">进入本章页面 →</span>
+    </a>
+
+    <a class="chapter-card" href="chapter3.html">
+      <span class="ch-no">第 3 章</span>
+      <h3>图表辅助元素的定制</h3>
+      <p>网格、刻度、参考线与参考区域、注释文本、数据表格、图例等辅助元素的定制方法，重点说明每个辅助元素解决了图表可读性的什么问题。</p>
+      <span class="ch-go">进入本章页面 →</span>
+    </a>
+
+    <a class="chapter-card" href="chapter4.html">
+      <span class="ch-no">第 4 章</span>
+      <h3>图表样式美化</h3>
+      <p>线型、标记、颜色与颜色映射表、填充、主题样式等设置，重点说明配色与样式选择的依据，以及美化与信息传达准确性之间的平衡。</p>
+      <span class="ch-go">进入本章页面 →</span>
+    </a>
+
+    <a class="chapter-card" href="chapter5.html">
+      <span class="ch-no">第 5 章</span>
+      <h3>子图的绘制及坐标轴管理</h3>
+      <p>子图布局（subplot、subplot2grid、GridSpec 等）、坐标轴共享与双坐标轴，重点说明多子图组合对比的逻辑与共享坐标轴的作用。</p>
+      <span class="ch-go">进入本章页面 →</span>
+    </a>
+
+    <a class="chapter-card" href="chapter6.html">
+      <span class="ch-no">第 6 章</span>
+      <h3>坐标轴的定制</h3>
+      <p>刻度定位与格式、主次刻度、轴脊隐藏与移动、嵌入子图等定制方法，重点说明定制前后图表可读性的变化。</p>
+      <span class="ch-go">进入本章页面 →</span>
+    </a>
+
+    <a class="chapter-card" href="chapter7.html">
+      <span class="ch-no">第 7 章</span>
+      <h3>绘制 3D 图表和统计地图</h3>
+      <p>三维图表、动画与统计地图的绘制方法，重点说明三维视角、投影等设置与场景局限。</p>
+      <span class="ch-go">进入本章页面 →</span>
+    </a>
+
+    <a class="chapter-card" href="chapter8.html">
+      <span class="ch-no">第 8 章</span>
+      <h3>使用 matplotlib 绘制其他类型图表</h3>
+      <p>等高线图、流线图、棉棒图、哑铃图、甘特图、人口金字塔图、漏斗图、桑基图、树状图、华夫饼图等高级图表，重点说明每种图表的独特表达能力与适用场景。</p>
+      <span class="ch-go">进入本章页面 →</span>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>三步上手</h2></div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <h3>替换素材</h3>
+      <p>按《网站骨架使用指南.md》替换学号 / 姓名 / 班级 / 网址、章节文字与 images 下的图片，把占位图换成本人真实图表。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <h3>本地预览</h3>
+      <p>双击 index.html 即可在浏览器打开；或在本目录运行 <code>python3 -m http.server 8000</code> 后访问 localhost:8000。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <h3>部署上线</h3>
+      <p>按指南部署到 GitHub Pages 或 Gitee Pages，仓库 / 站点名建议使用学号；上线后用无痕窗口自检并把网址填入报告首页。</p>
+    </div>
+  </div>
+  <p style="margin-top:16px"><a href="网站骨架使用指南.md">📄 打开《网站骨架使用指南.md》查看完整替换、预览、部署与报告对应步骤</a></p>
+</section>
+
+<section class="section">
+  <div class="notice">
+    <strong>提交书面报告前的硬性检查（来自课程任务书）：</strong>
+    <ul>
+      <li>报告首页注明本人网站访问地址，且主页地址含本人学号；批改期间保证网址可正常访问，不要删站或更改链接。</li>
+      <li>报告引用的每一幅图表都能在网站对应章节找到；至少 2 幅本人网站截图，图号编号齐全（如图 2-1、图 3-1）。</li>
+      <li>正文不少于 4000 字（不含代码与图题）；每幅图包含数据与场景、选型理由、核心代码、效果解读四项；至少 2 个真实问题与解决。</li>
+      <li>报告内容须与网站一致，不得虚构数据、图表或交互功能；最终导出 PDF 并在学习通期末任务中提交（截止时间以任务书 / 学习通显示为准）。</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
+    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
