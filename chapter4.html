@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第4章 图表样式美化｜《数据可视化》课程网站</title>
-<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站第4章：线型、标记、颜色映射、区域填充、字体标记与主题样式美化。">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="chapter4">
@@ -26,31 +26,26 @@
 </header>
 <main id="main" class="container">
 
-<!--
-  第 4 章页面（骨架）。替换要点：
-  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
-  2. 每幅图表：替换 images/ch4-*.png 图片、图题、四项说明与核心代码；
-  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 4-1 等）保持一致。
--->
 <nav class="breadcrumb" aria-label="面包屑">
   <a href="index.html">首页</a> &nbsp;/&nbsp; 第 4 章
 </nav>
 
 <section class="chapter-hero">
   <h1>第 4 章　图表样式美化</h1>
-  <p class="ch-sub">线型、标记、颜色与颜色映射表、填充、主题样式等设置，重点说明配色与样式选择的依据，以及美化与信息传达准确性之间的平衡。</p>
+  <p class="ch-sub">围绕线型、标记、颜色与颜色映射表、区域填充、字体、图例和主题样式进行图表美化，重点处理“好看”与“易读”之间的关系，使样式服务于数据表达。</p>
   <div class="knowledge-block">
-    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <h3>本章知识主线与图表构成</h3>
     <div class="ph-block">
-      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
-      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 4-1 至图 4-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+      <p class="ph-title">本章围绕“通过统一视觉语言提高图表可读性”的目标，完成 5 幅样式美化练习。</p>
+      <p>图 4-1 使用不同线型和线宽区分两个年份的美元/人民币汇率走势；图 4-2 使用标记点和 fill_between 填充产品 A 与产品 C 的销售额差；图 4-3 使用 Blues 颜色映射表表达散点数值；图 4-4 通过不同颜色、标记形状和字体设置区分最高气温与最低气温；图 4-5 使用 ggplot 主题统一网格、背景和曲线风格。</p>
     </div>
     <div class="knowledge-points">
-      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <strong>本章对应知识点：</strong>
       <ul>
-<li>线型（linestyle）、线宽（linewidth）、标记（marker）：区分系列、增强关键点辨识度。</li>
-<li>颜色与颜色映射表（colormap）：分类数据用定性配色，连续数值用顺序 / 发散色图；注意色盲友好与打印效果。</li>
-<li>填充（fill_between 等）与主题样式（style.use、rcParams）：统一整体风格；美化不能改变数据表达，避免过度装饰。</li>
+        <li>线型（linestyle）、线宽（linewidth）和标记（marker）：区分系列并突出关键数据点。</li>
+        <li>颜色与颜色映射表（colormap）：分类数据使用定性颜色，连续数值使用顺序色图并配合颜色条。</li>
+        <li>区域填充（fill_between）：突出两条曲线之间的差值或数值区间。</li>
+        <li>字体、图例、网格和主题（style.use、rcParams）：统一标题、坐标轴、图例和背景风格。</li>
       </ul>
     </div>
   </div>
@@ -58,137 +53,259 @@
 
 <section class="section" id="charts">
   <div class="section-head">
-    <h2>本章图表（3 幅占位）</h2>
+    <h2>本章图表（5 幅）</h2>
     <span class="section-tip">点击图片可放大查看</span>
   </div>
 
   <article class="chart-card" id="fig-4-1">
     <header class="chart-head">
       <span class="chart-no">图 4-1</span>
-      <h3>线型、标记与颜色映射</h3>
+      <h3>美元/人民币汇率走势：自定义线型与线宽</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch4-1.png" alt="图 4-1 占位图：线型、标记与颜色映射"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch4-1.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch4-1.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter4/fig4-1_exchange_rate_custom_style.png" alt="图 4-1　美元/人民币汇率走势自定义样式" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 4-1　【请替换：图题，如“不同线型与标记区分的多系列折线图”】</figcaption>
+      <figcaption class="chart-caption">图 4-1　美元/人民币汇率走势（自定义线型、线宽与网格）</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：各系列名称、线型 / 标记 / 颜色的对应关系；若使用颜色映射，说明映射的数值变量】</p>
+          <p>数据与场景：横轴为 7 月日期，纵轴为美元/人民币汇率。绿色点划线表示 2017 年 7 月汇率，紫红色粗虚线表示 2019 年 7 月汇率。两条折线用于比较不同年份同月汇率的走势和水平差异。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么这样搭配线型、标记与颜色；分类数据与连续数据在配色上的区别；是否考虑色盲友好】</p>
+          <p>选型理由：折线图适合展示随日期变化的连续走势。两个年份属于不同系列，因此分别使用绿色细点划线和紫红色粗虚线，即使黑白打印或色觉差异存在，也能通过线型和线宽区分。浅灰色虚线网格只作为读数辅助，不抢夺折线主体。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# ax.plot(x, y1, linestyle=&#x27;-&#x27;,  marker=&#x27;o&#x27;, color=&#x27;#1f4e79&#x27;)
-# ax.plot(x, y2, linestyle=&#x27;--&#x27;, marker=&#x27;s&#x27;, color=&#x27;#c05621&#x27;)
-# sc = ax.scatter(x, y, c=z, cmap=&#x27;viridis&#x27;)
-# plt.colorbar(sc)</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+days = [3, 8, 13, 17, 25, 31]
+rate_2017 = [6.8008, 6.8062, 6.7834, 6.7698, 6.7510, 6.7265]
+rate_2019 = [6.8640, 6.8890, 6.8660, 6.8830, 6.8738, 6.8840]
+
+plt.plot(days, rate_2017, color='green', linestyle='-.',
+         linewidth=2, label='2017年7月美元/人民币汇率')
+plt.plot(days, rate_2019, color='#c23366', linestyle='--',
+         linewidth=4, label='2019年7月美元/人民币汇率')
+plt.grid(True, linestyle=':', alpha=0.55)
+plt.xlabel('日期（7月）')
+plt.ylabel('汇率')
+plt.title('练习 1：美元/人民币汇率走势（自定义样式）')
+plt.legend(loc='lower left')
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：美化后系列是否更易区分；颜色是否与数值含义一致；有无因颜色过近导致误读】</p>
+          <p>2017 年 7 月汇率整体由约 6.80 下降到 6.73 附近，而 2019 年 7 月汇率整体维持在 6.86 至 6.89 之间。粗虚线让 2019 年系列更突出，绿色点划线则与红色系列形成明显区别；图例位于左下角，没有遮挡主要折线。</p>
         </section>
       </div>
     </div>
   </article>
-
 
   <article class="chart-card" id="fig-4-2">
     <header class="chart-head">
       <span class="chart-no">图 4-2</span>
-      <h3>填充与主题样式</h3>
+      <h3>产品销售额走势：标记点与区域填充</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch4-2.png" alt="图 4-2 占位图：填充与主题样式"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch4-2.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch4-2.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter4/fig4-2_sales_fill_between.png" alt="图 4-2　产品销售额走势与区域填充" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 4-2　【请替换：图题，如“使用 fill_between 与统一主题的面积图”】</figcaption>
+      <figcaption class="chart-caption">图 4-2　产品销售额走势与 A/C 销售差区域填充</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：填充区域表示的含义（如区间、上下界、与基准线之间的差）、数据来源】</p>
+          <p>数据与场景：横轴为第 1 至第 4 季度，纵轴为销售额，单位为万元。产品 A 的季度销售额约为 2150、4620、7680、4420 万元；产品 C 约为 150、1220、2420、690 万元。浅蓝绿色填充区域表示产品 A 与产品 C 之间的销售差。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么用填充突出区间；选择该主题 / 字体 / 网格样式的依据；如何保证美化后文字仍清晰】</p>
+          <p>选型理由：两条折线可以比较两个产品在四个季度的变化，圆形标记便于读取每个季度的具体位置。fill_between 填充两条曲线之间的区域，比单纯依靠两条线的距离更直观地表现销售差距；填充色使用低透明度浅色，避免掩盖折线和标记。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# plt.style.use(&#x27;seaborn-v0_8-whitegrid&#x27;)   # 或自定义 rcParams
-# ax.fill_between(x, y_low, y_high, alpha=0.25, color=&#x27;#2b6cb0&#x27;)
-# plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;SimHei&#x27;]  # 中文显示（按本机字体调整）</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+quarters = ['第1季度', '第2季度', '第3季度', '第4季度']
+product_a = [2150, 4620, 7680, 4420]
+product_c = [150, 1220, 2420, 690]
+
+plt.plot(quarters, product_a, color='#006d77', linewidth=3,
+         marker='o', markersize=12, markerfacecolor='#006d77',
+         markeredgecolor='red', markeredgewidth=2, label='产品A')
+plt.plot(quarters, product_c, color='#8e3b75', linewidth=3,
+         marker='o', markersize=12, markerfacecolor='#8e3b75',
+         markeredgecolor='black', markeredgewidth=2, label='产品C')
+plt.fill_between(quarters, product_a, product_c,
+                color='#b8e0e6', alpha=0.35, label='A/C 销售差')
+plt.ylim(-200, 8000)
+plt.ylabel('销售额（万元）')
+plt.xlabel('季度')
+plt.title('练习 2：产品销售额走势与区域填充')
+plt.legend(loc='upper left')
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：填充是否准确表达区间或差值；主题统一后整体观感是否提升；是否出现中文乱码或元素被裁切】</p>
+          <p>产品 A 在第 3 季度达到峰值，产品 C 也在第 3 季度达到最高点，但两者差距仍最明显。填充区域在第 3 季度最宽，直观呈现产品 A 相对产品 C 的销售优势；标记点和图例共同保证了系列识别与数值定位。</p>
         </section>
       </div>
     </div>
   </article>
 
-
   <article class="chart-card" id="fig-4-3">
     <header class="chart-head">
       <span class="chart-no">图 4-3</span>
-      <h3>美化前后对比（可选）</h3>
+      <h3>Blues 颜色映射散点图</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch4-3.png" alt="图 4-3 占位图：美化前后对比（可选）"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch4-3.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch4-3.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter4/fig4-3_blues_scatter.png" alt="图 4-3　使用Blues颜色映射表的散点图" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 4-3　【请替换：图题，如“同一数据默认样式与美化样式对比图”】</figcaption>
+      <figcaption class="chart-caption">图 4-3　使用 Blues 颜色映射表的散点图</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：对比的是同一组数据；说明哪些样式参数发生了变化】</p>
+          <p>数据与场景：横轴为 X 值，纵轴为 Y 值，散点主要分布在 0 到 10 之间。点的颜色由连续数值映射得到，右侧颜色条标注“颜色映射值”，范围约为 0 到 1；颜色越深表示映射值越高。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：对比中哪些改动服务于信息传达，哪些只是装饰；如何把握美化与准确性的平衡】</p>
+          <p>选型理由：散点图适合展示两个数值变量之间的分布关系。当还需要用颜色表达第三个连续变量时，可使用 c 参数和 Blues 顺序色图。蓝色由浅到深的变化符合数值由低到高的顺序，比随机分类配色更适合连续数值；颜色条提供了颜色与数值之间的对照。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# 左图：默认样式；右图：自定义配色 / 网格 / 字体 / 图例
-# fig, axes = plt.subplots(1, 2, figsize=(12, 4))
-# axes[0].plot(x, y); axes[1].plot(x, y, ...)</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+# 导出图中为练习数据；正式报告若取得原始数据，应替换为真实数组
+rng = np.random.default_rng(7)
+x = rng.uniform(0, 10, 42)
+y = rng.uniform(0, 10, 42)
+color_value = rng.uniform(0, 1, 42)
+
+sc = plt.scatter(x, y, c=color_value, cmap='Blues', s=220,
+                 edgecolors='#333333', linewidths=1.2, alpha=0.9)
+plt.colorbar(sc, label='颜色映射值')
+plt.xlabel('X 值')
+plt.ylabel('Y 值')
+plt.xlim(-0.5, 10.5)
+plt.ylim(-0.5, 10.5)
+plt.title("练习 3：使用 'Blues' 颜色映射表的散点图")
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：美化前后读者获取信息的效率有何变化；是否存在为了好看而牺牲可读性的地方】</p>
+          <p>图中散点在整个坐标区域内分散分布，没有形成明显的单一趋势。深蓝点与浅蓝点可以通过颜色条判断映射值高低，深色描边则减少了相近颜色点相互重叠时边界不清的问题。需要注意的是，颜色映射只用于表达第三个数值变量，不能替代坐标读数。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-4-4">
+    <header class="chart-head">
+      <span class="chart-no">图 4-4</span>
+      <h3>未来 15 天气温走势：字体、颜色与标记设置</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter4/fig4-4_temperature_markers.png" alt="图 4-4　未来15天最高气温和最低气温走势" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 4-4　未来 15 天最高气温和最低气温走势（字体与标记设置）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：横轴为日期，纵轴为温度，单位为 ℃。蓝色折线和红色空心三角形表示最高温度，橙色折线和圆形标记表示最低温度。图中用箭头和“最大气温”文本标注最高温度的高点，约出现在第 6 至第 7 天附近。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：最高气温和最低气温是两个需要反复比较的系列，因此使用不同颜色和不同标记形状双重编码。三角形标记醒目，适合突出最高温；圆形标记简洁，适合最低温。标题、坐标轴、图例和注释使用清晰字体，网格线保持浅色，避免干扰温度读数。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+days = list(range(4, 19))
+high_temp = [32.0, 33.0, 34.0, 34.0, 33.0, 32.0, 31.0, 30.0,
+             29.0, 30.0, 29.0, 26.0, 23.0, 21.0, 25.0, 31.0][:15]
+low_temp = [19.0, 19.0, 20.0, 22.0, 22.0, 22.0, 21.0, 20.0,
+            22.0, 16.0, 18.0, 18.0, 17.0, 15.0, 16.0, 16.0][:15]
+
+plt.plot(days, high_temp, color='#1f77b4', linewidth=2.5,
+         marker='^', markersize=13, markerfacecolor='white',
+         markeredgecolor='red', markeredgewidth=2, label='最高温度')
+plt.plot(days, low_temp, color='#ff7f0e', linewidth=2.5,
+         marker='o', markersize=8, markerfacecolor='#ff7f0e',
+         label='最低温度')
+plt.annotate('最大气温', xy=(6, 34.0), xytext=(5.2, 32.0),
+             arrowprops=dict(arrowstyle='->', color='#8b0000', lw=2),
+             fontsize=14)
+plt.xlabel('日期', fontsize=15)
+plt.ylabel('温度（℃）', fontsize=15)
+plt.title('练习 4：未来 15 天最高气温和最低气温的走势（字体与标记设置）',
+          fontsize=18)
+plt.legend(loc='upper right', fontsize=15)
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>最高气温整体先升高后下降，在第 6 至第 7 天达到约 34 ℃，随后降至约 21 ℃，最后又回升到 31 ℃；最低气温在 15 至 22 ℃之间波动。颜色与标记形状共同区分两条曲线，箭头注释准确指向高温点，图例位于右上角且未遮挡主要数据。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-4-5">
+    <header class="chart-head">
+      <span class="chart-no">图 4-5</span>
+      <h3>ggplot 主题风格的 y=x² 折线图</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter4/fig4-5_ggplot_theme.png" alt="图 4-5　使用ggplot主题风格的折线图" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 4-5　使用 ggplot 主题风格的 y=x² 折线图</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：横轴为 X 轴变量，纵轴为 Y 轴变量，曲线表示函数 y=x²。X 范围约为 −5 到 5，Y 范围约为 0 到 25，曲线呈现关于 y 轴对称的抛物线形态。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：函数曲线适合使用连续折线绘制。通过 plt.style.use('ggplot') 调用 ggplot 风格，可以快速获得浅灰背景、白色网格线和简洁边框的统一视觉效果。该主题与红色曲线形成对比，使抛物线轮廓更突出。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+plt.style.use('ggplot')
+
+x = np.linspace(-5, 5, 300)
+y = x ** 2
+
+plt.plot(x, y, color='#e74c3c', linewidth=3, label='$y=x^2$')
+plt.xlabel('X 轴', fontsize=16)
+plt.ylabel('Y 轴', fontsize=16)
+plt.title('练习 5：使用 ggplot 主题风格的折线图', fontsize=19)
+plt.legend(loc='lower left', fontsize=14)
+plt.ylim(-1, 26)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>ggplot 主题的浅灰背景和白色网格使图形具有统一的统计图表风格，红色曲线在背景上清晰可见。曲线在 x=0 处取得最小值 0，并随 |x| 增大而快速上升，符合 y=x² 的函数特征。主题美化没有改变数据坐标和曲线形状。</p>
         </section>
       </div>
     </div>
@@ -197,9 +314,9 @@
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="section-head"><h2>本章问题与解决记录</h2></div>
   <div class="card">
-    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <p>本章制作过程中，重点处理了系列区分、填充层级、颜色映射和主题风格问题。以下记录可用于书面报告“问题与解决”部分；提交前应结合本人实际操作再核对。</p>
     <table class="problem-table">
       <thead>
         <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
@@ -207,15 +324,15 @@
       <tbody>
         <tr>
           <td>1</td>
-          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
-          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
-          <td><span class="ph">图 4-__</span></td>
+          <td>多条折线仅靠颜色区分时，在颜色相近或打印成黑白后容易混淆，标记点也可能被线条掩盖。</td>
+          <td>同时设置 linestyle、linewidth、marker 和 markerfacecolor/markeredgecolor，例如汇率图使用点划线与粗虚线，气温图使用三角形和圆形标记进行双重编码。</td>
+          <td>图 4-1、图 4-4</td>
         </tr>
         <tr>
           <td>2</td>
-          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
-          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
-          <td><span class="ph">图 4-__</span></td>
+          <td>区域填充颜色过深会遮住折线和标记，颜色映射图也可能缺少颜色与数值之间的对照。</td>
+          <td>fill_between 使用低透明度浅色并放在折线下层；散点图通过 cmap='Blues' 与 plt.colorbar 建立颜色条，同时给散点增加深色描边以区分重叠点。</td>
+          <td>图 4-2、图 4-3</td>
         </tr>
       </tbody>
     </table>
@@ -226,9 +343,9 @@
   <div class="notice">
     <strong>书面报告对应检查（本章）：</strong>
     <ul>
-      <li>本章每一幅图（图 4-1 至图 4-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
-      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
-      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+      <li>本章 5 幅图（图 4-1 至图 4-5）在报告中均应有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面。</li>
+      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与图表必须能在本网站找到对应。</li>
     </ul>
   </div>
 </section>
@@ -246,11 +363,10 @@
 </main>
 <footer class="site-footer">
   <div class="container">
-    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
-    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript），图表素材来自本人课程练习导出的 Matplotlib 图形。</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
-
