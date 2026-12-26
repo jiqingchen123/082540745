@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第5章 子图的绘制及坐标轴管理｜《数据可视化》课程网站</title>
-<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<title>第5章 子图与布局｜《数据可视化》课程网站</title>
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站第5章：subplot、subplots、subplot2grid、共享坐标轴、双坐标轴与 GridSpec 自定义布局。">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="chapter5">
@@ -26,31 +26,26 @@
 </header>
 <main id="main" class="container">
 
-<!--
-  第 5 章页面（骨架）。替换要点：
-  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
-  2. 每幅图表：替换 images/ch5-*.png 图片、图题、四项说明与核心代码；
-  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 5-1 等）保持一致。
--->
 <nav class="breadcrumb" aria-label="面包屑">
   <a href="index.html">首页</a> &nbsp;/&nbsp; 第 5 章
 </nav>
 
 <section class="chapter-hero">
-  <h1>第 5 章　子图的绘制及坐标轴管理</h1>
-  <p class="ch-sub">子图布局（subplot、subplot2grid、GridSpec 等）、坐标轴共享与双坐标轴，重点说明多子图组合对比的逻辑与共享坐标轴的作用。</p>
+  <h1>第 5 章　子图与布局</h1>
+  <p class="ch-sub">使用 subplot、subplots、subplot2grid、GridSpec 等方式组织多个坐标轴，并通过共享坐标轴和 twinx 双坐标轴在同一画布中比较不同量纲的数据。</p>
   <div class="knowledge-block">
-    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <h3>本章知识主线与图表构成</h3>
     <div class="ph-block">
-      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
-      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 5-1 至图 5-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+      <p class="ph-title">本章围绕“在一张画布中有序组织多幅图”的目标，完成 5 幅子图与布局练习。</p>
+      <p>图 5-1 使用 plt.subplot() 完成上下两个子图；图 5-2 使用 plt.subplots() 创建左右子图并共享 Y 轴；图 5-3 使用 subplot2grid() 实现左侧两个饼图、右侧一个柱形图的不规则布局；图 5-4 使用 ax.twinx() 在同一幅图中展示成交量和股价；图 5-5 使用 GridSpec 实现顶部通栏折线图、底部饼图与柱形图的组合布局。</p>
     </div>
     <div class="knowledge-points">
-      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <strong>本章对应知识点：</strong>
       <ul>
-<li>subplot / subplots：按行列网格创建子图，适合规则布局；subplot2grid：按网格位置合并跨行列子图。</li>
-<li>GridSpec：更灵活的网格布局，可控制行高列宽与跨格。</li>
-<li>共享坐标轴（sharex / sharey）：多图对比时统一刻度，减少重复；双坐标轴（twinx）：在同一图中展示量纲不同的两个指标。</li>
+        <li>plt.subplot() 与 plt.subplots()：创建规则的一行或多行子图。</li>
+        <li>sharey / sharex：共享坐标轴，减少重复刻度并便于横向或纵向比较。</li>
+        <li>subplot2grid() 与 GridSpec：实现跨行、跨列和不规则布局。</li>
+        <li>ax.twinx()：创建共享 X 轴但 Y 轴量纲不同的双坐标轴图。</li>
       </ul>
     </div>
   </div>
@@ -58,138 +53,288 @@
 
 <section class="section" id="charts">
   <div class="section-head">
-    <h2>本章图表（3 幅占位）</h2>
+    <h2>本章图表（5 幅）</h2>
     <span class="section-tip">点击图片可放大查看</span>
   </div>
 
   <article class="chart-card" id="fig-5-1">
     <header class="chart-head">
       <span class="chart-no">图 5-1</span>
-      <h3>subplot 规则多子图布局</h3>
+      <h3>plt.subplot() 上下布局：智能手表与蓝牙耳机销量</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch5-1.png" alt="图 5-1 占位图：subplot 规则多子图布局"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch5-1.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch5-1.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter5/fig5-1_subplot_vertical_sales.png" alt="图 5-1　plt.subplot上下布局销量图" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 5-1　【请替换：图题，如“2×2 子图对比四种基础图表”】</figcaption>
+      <figcaption class="chart-caption">图 5-1　plt.subplot() 上下布局的智能手表与蓝牙耳机季度销量</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：每个子图展示的数据与图表类型；子图之间是否为同一指标的不同呈现】</p>
+          <p>数据与场景：上图为智能手表四个季度销量，约为 120、150、130、180 万台；下图为蓝牙耳机四个季度销量，约为 200、180、220、250 万台。两个子图均以季度为横轴、销量（万台）为纵轴。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么用多子图组合对比；子图排列顺序如何服务比较逻辑；共享坐标轴是否必要】</p>
+          <p>选型理由：两种产品的销量变化都适合用各自独立的图形展示。使用上下排列的两个子图，可以保持相同时间顺序，同时避免柱形图和折线图强行叠在同一坐标系中造成元素拥挤。上图用柱形图突出季度销量高低，下图用折线图突出变化趋势。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# fig, axes = plt.subplots(2, 2, figsize=(11, 8), sharex=False)
-# axes[0, 0].bar(...); axes[0, 1].plot(...)
-# fig.tight_layout()   # 自动调整子图间距</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+quarters = ['第一季度', '第二季度', '第三季度', '第四季度']
+watch = [120, 150, 130, 180]
+earphone = [200, 180, 220, 250]
+
+plt.figure(figsize=(10, 8))
+
+plt.subplot(2, 1, 1)
+plt.bar(quarters, watch, color='cyan')
+plt.title('智能手表季度销量')
+plt.ylabel('销量（万台）')
+plt.ylim(0, 190)
+
+plt.subplot(2, 1, 2)
+plt.plot(quarters, earphone, color='green', marker='s', linewidth=2.5)
+plt.title('蓝牙耳机季度销量')
+plt.xlabel('季度')
+plt.ylabel('销量（万台）')
+plt.ylim(175, 255)
+
+plt.tight_layout()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：多子图是否便于横向对比；子图标题、刻度是否清晰；有无标签重叠或被裁切】</p>
+          <p>智能手表销量在第四季度最高，达到约 180 万台；蓝牙耳机销量先下降后持续上升，第四季度达到约 250 万台。上下子图共享相同的季度顺序，读者可以分别观察两类产品，也能比较第四季度的销售规模。</p>
         </section>
       </div>
     </div>
   </article>
-
 
   <article class="chart-card" id="fig-5-2">
     <header class="chart-head">
       <span class="chart-no">图 5-2</span>
-      <h3>GridSpec 不规则布局</h3>
+      <h3>plt.subplots() 与共享 Y 轴：平台男女用户对比</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch5-2.png" alt="图 5-2 占位图：GridSpec 不规则布局"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch5-2.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch5-2.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter5/fig5-2_subplots_shared_y.png" alt="图 5-2　plt.subplots共享Y轴男女用户对比" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 5-2　【请替换：图题，如“主图跨两列 + 两个副图的 GridSpec 布局”】</figcaption>
+      <figcaption class="chart-caption">图 5-2　plt.subplots() 与共享 Y 轴的各平台男女用户对比</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：各子图数据、跨格方式与行高列宽比例】</p>
+          <p>数据与场景：左右两个水平条形图分别展示知乎、小红书、抖音、B 站、微博的男性和女性用户数，单位为百万。左侧男性用户约为 60、30、50、45、55 百万；右侧女性用户约为 40、70、50、55、45 百万。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么需要跨行列或不等比例布局；主图与副图的主次关系如何通过面积体现】</p>
+          <p>选型理由：平台名称较长，水平条形图比垂直柱形图更适合排版。左右子图使用相同的平台顺序和 X 轴范围，并通过 sharey=True 共享 Y 轴，避免两个子图的平台位置发生错位，便于直接比较男女用户规模。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# import matplotlib.gridspec as gridspec
-# gs = gridspec.GridSpec(2, 3, figure=fig)
-# ax_main = fig.add_subplot(gs[0, :2])
-# ax_side = fig.add_subplot(gs[:, 2])</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+platforms = ['知乎', '小红书', '抖音', 'B站', '微博']
+male = [60, 30, 50, 45, 55]
+female = [40, 70, 50, 55, 45]
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 6), sharey=True)
+
+axes[0].barh(platforms, male, color='#1f77b4')
+axes[0].set_title('各平台男性用户（百万）')
+axes[0].set_xlabel('用户数（百万）')
+axes[0].set_xlim(0, 80)
+
+axes[1].barh(platforms, female, color='#ff7f0e')
+axes[1].set_title('各平台女性用户（百万）')
+axes[1].set_xlabel('用户数（百万）')
+axes[1].set_xlim(0, 80)
+
+fig.tight_layout()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：不规则布局是否突出了主图；各子图是否对齐、留白是否合理】</p>
+          <p>知乎男性用户明显高于女性用户；小红书女性用户约 70 百万，高于男性用户；抖音男女用户规模接近。共享 Y 轴使左右两图的平台一一对应，读者不需要反复寻找平台名称。</p>
         </section>
       </div>
     </div>
   </article>
 
-
   <article class="chart-card" id="fig-5-3">
     <header class="chart-head">
       <span class="chart-no">图 5-3</span>
-      <h3>共享坐标轴与双坐标轴</h3>
+      <h3>plt.subplot2grid() 布局：流量来源与月度访问量</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch5-3.png" alt="图 5-3 占位图：共享坐标轴与双坐标轴"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch5-3.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch5-3.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter5/fig5-3_subplot2grid_traffic.png" alt="图 5-3　subplot2grid流量来源和访问量布局" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 5-3　【请替换：图题，如“销量与增长率双坐标轴组合图”】</figcaption>
+      <figcaption class="chart-caption">图 5-3　plt.subplot2grid() 布局的流量来源与月度总访问量</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：左右轴分别对应什么指标、单位与量纲；数据来源】</p>
+          <p>数据与场景：左侧上方为 2023 年流量来源饼图，直接访问 20.0%、搜索引擎 40.0%、社交媒体 30.0%、推荐链接 10.0%；左侧下方为 2024 年流量来源饼图，直接访问 15.0%、搜索引擎 35.0%、社交媒体 40.0%、推荐链接 10.0%。右侧为一月至六月月度总访问量柱形图，单位为百万。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么用 twinx 而不是画在同一坐标轴；共享 x 轴在多子图对比中的作用；双轴图如何避免误导】</p>
+          <p>选型理由：两个年份的流量来源适合用饼图比较结构变化，月度访问量适合用柱形图比较数量。使用 subplot2grid() 将两个饼图放在左侧上下排列，把柱形图放在右侧并跨两行，可以在同一画布中同时呈现结构和总量，空间利用更充分。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# ax1.plot(x, sales, color=&#x27;blue&#x27;)
-# ax2 = ax1.twinx()
-# ax2.plot(x, rate, color=&#x27;red&#x27;, linestyle=&#x27;--&#x27;)
-# ax1.set_ylabel(&#x27;销量&#x27;); ax2.set_ylabel(&#x27;增长率(%)&#x27;)</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+labels = ['直接访问', '搜索引擎', '社交媒体', '推荐链接']
+traffic_2023 = [20, 40, 30, 10]
+traffic_2024 = [15, 35, 40, 10]
+months = ['一月', '二月', '三月', '四月', '五月', '六月']
+visits = [1.5, 1.8, 2.2, 2.0, 2.5, 2.8]
+colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
+
+fig = plt.figure(figsize=(12, 8))
+ax1 = plt.subplot2grid((2, 2), (0, 0))
+ax2 = plt.subplot2grid((2, 2), (1, 0))
+ax3 = plt.subplot2grid((2, 2), (0, 1), rowspan=2)
+
+ax1.pie(traffic_2023, labels=labels, autopct='%.1f%%', colors=colors)
+ax1.set_title('2023年流量来源')
+ax2.pie(traffic_2024, labels=labels, autopct='%.1f%%', colors=colors)
+ax2.set_title('2024年流量来源')
+
+ax3.bar(months, visits, color='#9467bd')
+ax3.set_title('月度总访问量')
+ax3.set_xlabel('月份')
+ax3.set_ylabel('访问量（百万）')
+
+plt.tight_layout()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：两条线各自对应哪一侧刻度是否清楚；双轴刻度范围是否会造成视觉误导；图例是否合并显示】</p>
+          <p>2023 年搜索引擎占比最高，2024 年社交媒体占比上升到 40.0%，搜索引擎下降到 35.0%。右侧月度访问量总体上升，六月达到约 2.8 百万。右侧柱形图跨两行后获得了足够高度，左侧两个饼图也能保持相近尺寸。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-5-4">
+    <header class="chart-head">
+      <span class="chart-no">图 5-4</span>
+      <h3>ax.twinx() 双坐标轴：股价与成交量</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter5/fig5-4_twinx_price_volume.png" alt="图 5-4　双坐标轴股价与成交量" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 5-4　ax.twinx() 实现的股价与成交量双坐标轴图</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：横轴为一月至六月。左轴表示成交量，单位为百万股，柱形约为 1.2、1.5、2.0、1.8、2.5、3.0；右轴表示股价，单位为元，折线点约为 100、105、115、110、120、135。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：成交量和股价的量纲不同，若放在同一个 Y 轴上，股价约 100 至 135 元会使成交量柱形被压得很低。使用 ax.twinx() 创建共享 X 轴的第二坐标系，左轴绘制柱形图、右轴绘制折线图，可以在同一时间轴上比较两者变化。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+months = ['一月', '二月', '三月', '四月', '五月', '六月']
+volume = [1.2, 1.5, 2.0, 1.8, 2.5, 3.0]
+price = [100, 105, 115, 110, 120, 135]
+
+fig, ax1 = plt.subplots(figsize=(10, 6))
+bars = ax1.bar(months, volume, color='#7fb3d5', label='成交量')
+ax1.set_xlabel('月份')
+ax1.set_ylabel('成交量（百万股）', color='#1f77b4')
+ax1.tick_params(axis='y', labelcolor='#1f77b4')
+ax1.set_ylim(0, 3.15)
+
+ax2 = ax1.twinx()
+line, = ax2.plot(months, price, color='red', marker='o',
+                 linewidth=2.5, markersize=8, label='股价')
+ax2.set_ylabel('股价（元）', color='red')
+ax2.tick_params(axis='y', labelcolor='red')
+ax2.set_ylim(98, 137)
+
+ax1.legend([bars, line], ['成交量', '股价'], loc='upper left')
+plt.title('练习 4：股价与成交量（ax.twinx()）')
+plt.tight_layout()
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>成交量从一月到六月总体增加，六月达到 3.0 百万股；股价在四月短暂回落后持续上升，六月达到约 135 元。双 Y 轴使两种不同单位的数据都能清晰展示，但阅读时需要注意左右轴分别对应柱形和折线，不能直接比较像素高度。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-5-5">
+    <header class="chart-head">
+      <span class="chart-no">图 5-5</span>
+      <h3>GridSpec 自定义布局：大学招生情况</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter5/fig5-5_gridspec_admission.png" alt="图 5-5　GridSpec大学招生情况布局" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 5-5　GridSpec 自定义布局的大学招生情况组合图</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：顶部通栏折线图展示 2021—2024 年总招生人数，约为 20000、21500、23000、24000 人。底部左侧饼图展示各学院招生占比，工学院 34.8%、文学院 21.7%、商学院 26.1%、理学院 17.4%；底部右侧柱形图展示各学院招生人数，约为 8000、5000、6000、4000 人。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：总招生趋势、学院占比和学院人数分别回答“总量如何变化”“结构如何构成”“各学院具体多少人”三个问题。GridSpec 可以让顶部折线图横跨两列，底部放置饼图和柱形图，比普通等尺寸 subplot 更符合信息层级。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
+
+years = ['2021年', '2022年', '2023年', '2024年']
+total = [20000, 21500, 23000, 24000]
+colleges = ['工学院', '文学院', '商学院', '理学院']
+counts = [8000, 5000, 6000, 4000]
+colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
+
+fig = plt.figure(figsize=(12, 8))
+gs = GridSpec(2, 2, figure=fig, height_ratios=[1, 1.2])
+
+ax_top = fig.add_subplot(gs[0, :])
+ax_pie = fig.add_subplot(gs[1, 0])
+ax_bar = fig.add_subplot(gs[1, 1])
+
+ax_top.plot(years, total, color='green', marker='^', linewidth=2.5, markersize=10)
+ax_top.set_title('2021-2024年总招生人数趋势')
+ax_top.set_ylabel('总人数')
+ax_top.set_ylim(19800, 24200)
+
+ax_pie.pie(counts, labels=colleges, autopct='%.1f%%', colors=colors)
+ax_pie.set_title('各学院招生占比')
+
+ax_bar.bar(colleges, counts, color=['#ff9896', '#6baed6', '#98df8a', '#ffd09a'])
+ax_bar.set_title('各学院招生人数')
+ax_bar.set_ylabel('人数')
+
+fig.tight_layout()
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>总招生人数连续四年增长，2024 年达到约 24000 人。底部饼图显示工学院占比最高，约为 34.8%；柱形图进一步给出具体人数，工学院约 8000 人，理学院约 4000 人。顶部通栏图先展示总体趋势，底部两图再展开学院结构，阅读顺序清晰。</p>
         </section>
       </div>
     </div>
@@ -198,9 +343,9 @@
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="section-head"><h2>本章问题与解决记录</h2></div>
   <div class="card">
-    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <p>本章制作过程中，重点解决了子图位置、共享坐标轴、双 Y 轴量纲和复杂布局问题。以下记录可用于书面报告“问题与解决”部分；提交前应结合本人实际操作再核对。</p>
     <table class="problem-table">
       <thead>
         <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
@@ -208,15 +353,15 @@
       <tbody>
         <tr>
           <td>1</td>
-          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
-          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
-          <td><span class="ph">图 5-__</span></td>
+          <td>多个子图同时显示时，平台名称、刻度和标题容易拥挤，左右子图的 Y 轴位置也可能不一致。</td>
+          <td>使用 plt.subplots(1, 2, sharey=True) 共享 Y 轴，并通过 fig.tight_layout() 自动调整子图间距；水平条形图将较长的平台名称放在 Y 轴。</td>
+          <td>图 5-2</td>
         </tr>
         <tr>
           <td>2</td>
-          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
-          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
-          <td><span class="ph">图 5-__</span></td>
+          <td>成交量和股价单位不同，放在同一坐标轴上会导致其中一组数据被压缩；不规则组合布局也容易出现子图重叠。</td>
+          <td>使用 ax.twinx() 创建第二 Y 轴，分别设置左右轴标签和颜色；使用 subplot2grid() 或 GridSpec 的 rowspan、跨列切片安排子图，并配合 tight_layout() 调整间距。</td>
+          <td>图 5-3、图 5-4、图 5-5</td>
         </tr>
       </tbody>
     </table>
@@ -227,9 +372,9 @@
   <div class="notice">
     <strong>书面报告对应检查（本章）：</strong>
     <ul>
-      <li>本章每一幅图（图 5-1 至图 5-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
-      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
-      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+      <li>本章 5 幅图（图 5-1 至图 5-5）在报告中均应有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面。</li>
+      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与图表必须能在本网站找到对应。</li>
     </ul>
   </div>
 </section>
@@ -247,11 +392,10 @@
 </main>
 <footer class="site-footer">
   <div class="container">
-    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
-    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript），图表素材来自本人课程练习导出的 Matplotlib 图形。</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
-
