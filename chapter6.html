@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第6章 坐标轴的定制｜《数据可视化》课程网站</title>
-<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站第6章：刻度定位与格式、轴脊隐藏与移动、嵌入子图和综合坐标轴定制。">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="chapter6">
@@ -26,31 +26,26 @@
 </header>
 <main id="main" class="container">
 
-<!--
-  第 6 章页面（骨架）。替换要点：
-  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
-  2. 每幅图表：替换 images/ch6-*.png 图片、图题、四项说明与核心代码；
-  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 6-1 等）保持一致。
--->
 <nav class="breadcrumb" aria-label="面包屑">
   <a href="index.html">首页</a> &nbsp;/&nbsp; 第 6 章
 </nav>
 
 <section class="chapter-hero">
   <h1>第 6 章　坐标轴的定制</h1>
-  <p class="ch-sub">刻度定位与格式、主次刻度、轴脊隐藏与移动、嵌入子图等定制方法，重点说明定制前后图表可读性的变化。</p>
+  <p class="ch-sub">通过日期刻度、主副刻度、轴脊显示与位置、嵌入坐标轴等方式，让图形的坐标信息更清晰，也更符合数据表达需要。</p>
   <div class="knowledge-block">
-    <h3>本章知识主线与图表构成（请替换为你自己的概括）</h3>
+    <h3>本章知识主线与图表构成</h3>
     <div class="ph-block">
-      <p class="ph-title">【请替换：用一段话概括本章知识主线与图表构成】</p>
-      <p>例如：本章围绕 ______ 数据，使用 ______ 图表完成 ______ 分析；共制作图 6-1 至图 6-3，分别用于说明 ______、______。（请按本人网站实际完成的图表填写，未做的图表类型不要虚构。）</p>
+      <p class="ph-title">本章围绕“坐标轴如何定制”完成 5 幅练习图。</p>
+      <p>图 6-1 使用日期时间轴和主副刻度展示股票价格 48 小时波动；图 6-2 使用 plt.axes() 在主图内部嵌入华东区销量子图；图 6-3 隐藏多余轴脊并在条形末端标注数值；图 6-4 将抛物线坐标轴移动到原点；图 6-5 综合设置正切函数的轴脊、刻度和网格，并用无穷间断点分隔曲线。</p>
     </div>
     <div class="knowledge-points">
-      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <strong>本章对应知识点：</strong>
       <ul>
-<li>刻度定位（MultipleLocator 等）与格式（FuncFormatter、PercentFormatter 等）：控制刻度密度与显示形式（如百分比、千分位）。</li>
-<li>主次刻度（minorticks_on）：在主刻度之间增加辅助刻度，便于读数。</li>
-<li>轴脊（spines）隐藏与移动：去掉多余边框、把轴脊移到零点；嵌入子图（inset_axes）：在主图内部放置局部放大图。</li>
+        <li>日期刻度定位器与格式化器：按小时、日期等间隔显示时间标签。</li>
+        <li>主刻度与次刻度：用不同颜色和长度区分主要时间节点与细分时刻。</li>
+        <li>轴脊隐藏与移动：通过 spines 设置可见性和位置，使坐标系更简洁。</li>
+        <li>plt.axes() 嵌入子图：在主图内部指定局部坐标轴区域。</li>
       </ul>
     </div>
   </div>
@@ -58,138 +53,305 @@
 
 <section class="section" id="charts">
   <div class="section-head">
-    <h2>本章图表（3 幅占位）</h2>
+    <h2>本章图表（5 幅）</h2>
     <span class="section-tip">点击图片可放大查看</span>
   </div>
 
   <article class="chart-card" id="fig-6-1">
     <header class="chart-head">
       <span class="chart-no">图 6-1</span>
-      <h3>刻度定位与格式定制</h3>
+      <h3>股票价格 48 小时波动图：日期时间轴与主副刻度</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch6-1.png" alt="图 6-1 占位图：刻度定位与格式定制"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch6-1.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch6-1.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter6/fig6-1_datetime_ticks_stock.png" alt="图 6-1　股票价格48小时波动图定制刻度" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 6-1　【请替换：图题，如“千分位与百分比格式的坐标轴”】</figcaption>
+      <figcaption class="chart-caption">图 6-1　股票价格 48 小时波动图（定制刻度）</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：坐标轴变量、刻度间隔与目标显示格式（如 1,000 / 50%）】</p>
+          <p>数据与场景：横轴为 2025 年 1 月 1 日至 1 月 2 日的日期与时间，纵轴为股票价格（元），价格大致在 99.5 至 103.0 元之间波动。图中蓝色长刻度对应 04:00、16:00 等主要时间节点，红色短刻度用于细分时刻。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么需要调整刻度密度与格式；默认刻度是否过密、过疏或单位不直观】</p>
+          <p>选型理由：48 小时数据点较多，如果全部显示时间标签会严重重叠。使用日期刻度定位器控制主刻度数量，再用次刻度标记更细的时间间隔，可以兼顾时间定位和画面整洁；Y 轴使用固定范围和虚线网格，便于读取价格波动。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# from matplotlib.ticker import MultipleLocator, FuncFormatter
-# ax.yaxis.set_major_locator(MultipleLocator(100))
-# ax.yaxis.set_major_formatter(FuncFormatter(lambda v, pos: f&#x27;{v:,.0f}&#x27;))
-# ax.xaxis.set_major_formatter(FuncFormatter(lambda v, pos: f&#x27;{v:.0%}&#x27;))</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+from datetime import datetime, timedelta
+
+# 示例时间序列；实际提交时应替换为练习原始数据
+start = datetime(2025, 1, 1, 0, 0)
+times = [start + timedelta(hours=2*i) for i in range(24)]
+prices = [100.0, 100.2, 101.0, 100.5, 100.8, 102.0, 101.5, 101.8,
+          101.3, 100.9, 100.0, 99.5, 100.0, 99.8, 100.5, 101.2,
+          101.0, 101.5, 102.5, 103.0, 102.8, 102.5, 102.0, 101.5]
+
+fig, ax = plt.subplots(figsize=(14, 7))
+ax.plot(times, prices, color='green', marker='o', linewidth=2.5)
+
+ax.xaxis.set_major_locator(mdates.HourLocator(byhour=[4, 16]))
+ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m-%d %H:%M'))
+ax.xaxis.set_minor_locator(mdates.HourLocator(byhour=[0, 2, 6, 8, 10, 12, 14, 18, 20, 22]))
+
+ax.tick_params(axis='x', which='major', colors='blue', length=8, labelsize=12)
+ax.tick_params(axis='x', which='minor', colors='red', length=4)
+ax.tick_params(axis='y', colors='blue', length=8)
+
+ax.set_ylim(99.3, 103.2)
+ax.set_xlabel('日期与时间')
+ax.set_ylabel('价格（元）')
+ax.set_title('练习 1：股票价格 48 小时波动图（定制刻度）')
+ax.grid(True, linestyle='--', alpha=0.5)
+plt.xticks(rotation=15)
+fig.tight_layout()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：定制后刻度是否更易读；格式是否与数据单位一致；有无刻度重叠】</p>
+          <p>曲线在 1 月 1 日夜间至 1 月 2 日凌晨先回落，随后快速上涨，在 1 月 2 日约 14:00 达到约 103.0 元，之后小幅回落。主时间标签清楚标出 04:00 和 16:00，次刻度提供更细的位置参考，整体比逐点标注时间更易读。</p>
         </section>
       </div>
     </div>
   </article>
-
 
   <article class="chart-card" id="fig-6-2">
     <header class="chart-head">
       <span class="chart-no">图 6-2</span>
-      <h3>轴脊隐藏与移动</h3>
+      <h3>全国总销量与华东区销量：plt.axes() 嵌入子图</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch6-2.png" alt="图 6-2 占位图：轴脊隐藏与移动"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch6-2.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch6-2.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter6/fig6-2_inset_axes_sales.png" alt="图 6-2　plt.axes嵌入华东区销量子图" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 6-2　【请替换：图题，如“隐藏上右边框并将左轴移至零点的图”】</figcaption>
+      <figcaption class="chart-caption">图 6-2　全国总销量与华东区销量（plt.axes）</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：轴脊调整对应的图形类型与数据范围（如零点位置）】</p>
+          <p>数据与场景：主图展示 1—12 月全国总销量，单位为万件，数值约为 50、55、60、65、75、80、85、90、80、70、68、70；右下角嵌入子图展示华东区销量，单位同样为万件，数值约为 20、22、25、28、30、35、38、40、35、30、28、30。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：隐藏 / 移动轴脊如何减少视觉干扰；移动到零点后是否更符合数据表达习惯】</p>
+          <p>选型理由：全国总销量是主信息，华东区销量是局部补充。使用 plt.axes() 在主图内部指定一个独立坐标区域，可以在不另开整幅图的情况下展示区域数据；嵌入图放在右下方空白处，避免遮挡主曲线的关键峰值。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# ax.spines[&#x27;top&#x27;].set_visible(False)
-# ax.spines[&#x27;right&#x27;].set_visible(False)
-# ax.spines[&#x27;left&#x27;].set_position((&#x27;data&#x27;, 0))
-# ax.spines[&#x27;bottom&#x27;].set_position((&#x27;data&#x27;, 0))</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+months = list(range(1, 13))
+national = [50, 55, 60, 65, 75, 80, 85, 90, 80, 70, 68, 70]
+east = [20, 22, 25, 28, 30, 35, 38, 40, 35, 30, 28, 30]
+
+fig, ax = plt.subplots(figsize=(11, 7))
+ax.plot(months, national, color='blue', marker='s', linewidth=2.5, label='全国总销量')
+ax.set_xlabel('月份')
+ax.set_ylabel('总销量（万件）')
+ax.set_title('练习 2：全国总销量与华东区销量（plt.axes）')
+ax.set_xticks(months)
+ax.set_ylim(48, 92)
+ax.grid(True, linestyle=':', alpha=0.7)
+ax.legend(loc='upper left')
+
+# [left, bottom, width, height]，坐标为画布比例
+ax_inset = plt.axes([0.47, 0.17, 0.30, 0.30])
+ax_inset.plot(months, east, color='red', marker='o', linewidth=2.2, label='华东区销量')
+ax_inset.set_title('华东区销量')
+ax_inset.set_xlabel('月份')
+ax_inset.set_ylabel('销量（万件）')
+ax_inset.set_xticks([2, 4, 6, 8, 10, 12])
+ax_inset.set_ylim(18, 42)
+ax_inset.grid(True, linestyle=':', alpha=0.6)
+ax_inset.legend(loc='upper left')
+
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：调整后图形是否更简洁；轴脊位置与数据零点是否对应；是否影响读数】</p>
+          <p>全国总销量在 8 月达到约 90 万件的峰值，随后回落；华东区销量也在 8 月达到约 40 万件。嵌入子图保留了自己的坐标轴、标题、图例和网格，使区域趋势与全国趋势可以在同一画面中对照。</p>
         </section>
       </div>
     </div>
   </article>
 
-
   <article class="chart-card" id="fig-6-3">
     <header class="chart-head">
       <span class="chart-no">图 6-3</span>
-      <h3>嵌入子图（局部放大）</h3>
+      <h3>最喜爱的编程语言：隐藏轴脊与数值标注</h3>
     </header>
     <figure class="chart-figure">
       <div class="chart-frame">
-        <img class="chart-img" src="images/ch6-3.png" alt="图 6-3 占位图：嵌入子图（局部放大）"
-             onerror="this.classList.add('img-missing');this.nextElementSibling.classList.add('show')">
-        <div class="img-placeholder" role="img" aria-label="图片占位：ch6-3.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <p class="ph-title">替换为你的图片</p>
-          <p class="ph-file">images/ch6-3.png</p>
-          <p class="ph-tip">建议 PNG / JPG，宽度约 1200px；把图片按此文件名放入 images 目录后刷新即可显示</p>
-        </div>
+        <img class="chart-img" src="images/chapter6/fig6-3_hide_spines_languages.png" alt="图 6-3　隐藏轴脊编程语言条形图" loading="lazy">
       </div>
-      <figcaption class="chart-caption">图 6-3　【请替换：图题，如“主图与局部放大嵌入子图”】</figcaption>
+      <figcaption class="chart-caption">图 6-3　最喜爱的编程语言（隐藏轴脊）</figcaption>
     </figure>
     <div class="chart-body">
       <div class="report-grid">
         <section class="report-item report-data">
           <h4>① 数据与场景</h4>
-          <p>【请替换：放大区域的数据范围、嵌入子图展示的细节】</p>
+          <p>数据与场景：水平条形图展示六种编程语言的得票数，TypeScript 90、Go 120、C# 180、Java 290、JavaScript 380、Python 450。条形末端直接标注具体得票数。</p>
         </section>
         <section class="report-item report-reason">
           <h4>② 选型理由</h4>
-          <p>【请替换：为什么用 inset_axes 而不是另开一张图；嵌入位置如何避免遮挡主图关键信息】</p>
+          <p>选型理由：语言名称较长，水平条形图便于阅读；得票数是核心数值，在条形末端添加文本标注后，读者不必反复对照 X 轴。隐藏顶部和右侧轴脊可以减少边框干扰，使画面更简洁。</p>
         </section>
         <section class="report-item report-code">
-          <h4>③ 核心代码（实现要点，不必抄录全部代码）</h4>
-          <pre><code># 【请替换：粘贴你本人实现该图的核心代码，以下仅为 API 提示】
-# ax_inset = ax.inset_axes([0.62, 0.18, 0.33, 0.32])
-# ax_inset.plot(x_zoom, y_zoom)
-# ax.indicate_inset_zoom(ax_inset, edgecolor=&#x27;red&#x27;)</code></pre>
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+
+languages = ['TypeScript', 'Go', 'C#', 'Java', 'JavaScript', 'Python']
+votes = [90, 120, 180, 290, 380, 450]
+
+fig, ax = plt.subplots(figsize=(10, 7))
+bars = ax.barh(languages, votes, color='#008080')
+
+ax.set_xlabel('得票数')
+ax.set_title('练习 3：最喜爱的编程语言（隐藏轴脊）')
+ax.set_xlim(0, 480)
+
+# 隐藏顶部和右侧轴脊
+ax.spines['top'].set_visible(False)
+ax.spines['right'].set_visible(False)
+
+# 在条形末端标注数值
+for bar in bars:
+    width = bar.get_width()
+    ax.text(width + 8, bar.get_y() + bar.get_height()/2,
+            f'{int(width)}', va='center', fontsize=13)
+
+plt.tight_layout()
+plt.show()</code></pre>
         </section>
         <section class="report-item report-effect">
           <h4>④ 效果解读</h4>
-          <p>【请替换：嵌入图是否清楚展示了局部细节；放大框与嵌入图是否对应；是否遮挡主图】</p>
+          <p>Python 以 450 票位居第一，JavaScript 为 380 票，Java 为 290 票；TypeScript 得票最少。隐藏顶部和右侧边框后，视觉重点集中在条形长度和末端数值上，图形仍保留左侧类别轴和底部数值轴。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-6-4">
+    <header class="chart-head">
+      <span class="chart-no">图 6-4</span>
+      <h3>函数 y=x²：移动轴脊到原点</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter6/fig6-4_move_spines_parabola.png" alt="图 6-4　移动轴脊绘制抛物线" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 6-4　函数 y=x²（移动轴脊）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：在直角坐标系中绘制函数 y=x²，横轴范围约为 -5 至 5，纵轴范围约为 0 至 26。曲线开口向上，顶点位于原点。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：数学函数图通常希望 X 轴和 Y 轴经过原点，而不是停留在绘图区边缘。通过将底部轴脊移动到 y=0、左侧轴脊移动到 x=0，并隐藏顶部和右侧轴脊，可以形成更接近数学课本的坐标系。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-5, 5, 400)
+y = x ** 2
+
+fig, ax = plt.subplots(figsize=(8, 7))
+ax.plot(x, y, color='blue', linewidth=3, label=r'$y=x^2$')
+
+# 将轴脊移动到原点
+ax.spines['left'].set_position(('data', 0))
+ax.spines['bottom'].set_position(('data', 0))
+ax.spines['top'].set_visible(False)
+ax.spines['right'].set_visible(False)
+
+ax.set_xlim(-5.5, 5.5)
+ax.set_ylim(-1, 26)
+ax.set_xticks([-4, -2, 0, 2, 4])
+ax.set_yticks([0, 5, 10, 15, 20, 25])
+ax.set_title(r'练习 4：函数 $y=x^2$（移动轴脊）')
+ax.legend(loc='upper right')
+
+plt.tight_layout()
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>曲线关于 Y 轴对称，在 x=0 处取得最小值 0。移动后的坐标轴直接经过原点，使顶点、正负 x 区间和函数增长趋势更加直观；顶部与右侧边框隐藏后，画面更接近标准函数图像。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-6-5">
+    <header class="chart-head">
+      <span class="chart-no">图 6-5</span>
+      <h3>函数 y=tan(x)：轴脊、刻度与间断曲线综合定制</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter6/fig6-5_tan_spines_ticks.png" alt="图 6-5　正切函数综合坐标轴定制" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 6-5　函数 y=tan(x)（综合练习）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：横轴范围为 -π 至 π，主要刻度为 -π、-π/2、0、π/2、π；纵轴范围约为 -4 至 4。正切函数在 -π/2 和 π/2 处存在竖直渐近线，因此图中曲线被分成多段。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：正切函数包含周期性和无穷间断点，不能把整个区间作为一条连续折线绘制。使用 numpy 分段生成数据，跳过接近渐近线的位置，再配合 π 刻度、原点轴脊、网格和图例，可以清楚展示函数周期与间断位置。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（根据导出图整理的实现要点）</h4>
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(10, 7))
+
+# 按正切函数的连续区间分段，避免在渐近线附近连接出错误竖线
+intervals = [
+    (-np.pi, -np.pi/2 - 0.02),
+    (-np.pi/2 + 0.02, np.pi/2 - 0.02),
+    (np.pi/2 + 0.02, np.pi)
+]
+for left, right in intervals:
+    x = np.linspace(left, right, 500)
+    ax.plot(x, np.tan(x), color='green', linewidth=3, label='_nolegend_')
+
+# 只在第一段添加图例
+ax.plot([], [], color='green', linewidth=3, label=r'$y=\tan(x)$')
+
+ax.spines['left'].set_position(('data', 0))
+ax.spines['bottom'].set_position(('data', 0))
+ax.spines['top'].set_visible(False)
+ax.spines['right'].set_visible(False)
+
+ax.set_xlim(-np.pi - 0.2, np.pi + 0.2)
+ax.set_ylim(-4, 4)
+ax.set_xticks([-np.pi, -np.pi/2, 0, np.pi/2, np.pi])
+ax.set_xticklabels([r'$-\pi$', r'$-\pi/2$', '0', r'$\pi/2$', r'$\pi$'], fontsize=16)
+ax.set_yticks([-4, -3, -2, -1, 0, 1, 2, 3, 4])
+ax.grid(True, linestyle='--', alpha=0.45)
+ax.set_title(r'练习 5：函数 $y=\tan(x)$（综合练习）')
+ax.legend(loc='upper left')
+
+plt.tight_layout()
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>正切函数在每个连续区间内单调递增，并在 -π/2、π/2 附近趋向正负无穷；由于纵轴限制在 -4 至 4，曲线在边界处被截断。移动到原点的轴脊和 π 刻度使函数的零点、周期与渐近位置更加明确。</p>
         </section>
       </div>
     </div>
@@ -198,9 +360,9 @@
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="section-head"><h2>本章问题与解决记录</h2></div>
   <div class="card">
-    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <p>本章制作过程中，重点解决了时间刻度拥挤、嵌入子图位置、轴脊遮挡和函数间断点绘制问题。以下记录可用于书面报告“问题与解决”部分；提交前应结合本人实际操作再核对。</p>
     <table class="problem-table">
       <thead>
         <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
@@ -208,15 +370,15 @@
       <tbody>
         <tr>
           <td>1</td>
-          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
-          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
-          <td><span class="ph">图 6-__</span></td>
+          <td>48 小时时间点较多，直接显示全部日期标签会重叠；主刻度和细分时刻不易区分。</td>
+          <td>使用 mdates.HourLocator 分别设置主刻度和次刻度，主刻度使用日期格式化器，并用 tick_params 区分颜色、长度和标签旋转角度。</td>
+          <td>图 6-1</td>
         </tr>
         <tr>
           <td>2</td>
-          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
-          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
-          <td><span class="ph">图 6-__</span></td>
+          <td>正切函数在渐近线附近会出现巨大数值，若连续绘制可能产生跨越画面的错误连线；隐藏轴脊后也可能找不到坐标原点。</td>
+          <td>按连续区间分段生成 x 数据，跳过渐近线附近的极小值；使用 spines['left'].set_position() 和 spines['bottom'].set_position() 将轴脊移动到原点，并隐藏顶部、右侧轴脊。</td>
+          <td>图 6-4、图 6-5</td>
         </tr>
       </tbody>
     </table>
@@ -227,9 +389,9 @@
   <div class="notice">
     <strong>书面报告对应检查（本章）：</strong>
     <ul>
-      <li>本章每一幅图（图 6-1 至图 6-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
-      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
-      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+      <li>本章 5 幅图（图 6-1 至图 6-5）在报告中均应有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面。</li>
+      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与图表必须能在本网站找到对应。</li>
     </ul>
   </div>
 </section>
@@ -247,11 +409,10 @@
 </main>
 <footer class="site-footer">
   <div class="container">
-    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 【请替换：姓名】（学号：【请替换：学号】）</p>
-    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript），图表素材来自本人课程练习导出的 Matplotlib 图形。</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
-
