@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>首页｜《数据可视化》课程网站</title>
-<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站，展示第2—8章 Matplotlib 图表作品与学习过程。">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="home">
@@ -27,17 +27,17 @@
 <main id="main" class="container">
 
 <!--
-  首页（骨架）替换要点：
-  1. 顶部 Hero 区：班级、姓名、学号、网站地址全部替换为真实信息；
-  2. “网站设计思路”区块：填写主题、页面结构、导航方式、风格配色；
-  3. 章节卡片：确认 7 个章节链接与实际文件一致；
-  4. 上线后把真实网址填入“网站地址”，报告首页必须注明该地址，且地址须含学号。
+  首页内容：
+  1. 顶部 Hero 区展示班级、姓名、学号和网站地址；
+  2. “网站总体设计思路”区块说明主题、页面结构、导航方式和视觉风格；
+  3. 章节卡片链接到第 2—8 章页面；
+  4. 网站地址包含学号，可直接用于书面报告首页。
 -->
 <section class="hero">
   <div class="container">
     <span class="eyebrow">湖北民族大学 2026 年秋季学期 ·《数据可视化》课程</span>
     <h1>《数据可视化》个人课程网站</h1>
-    <p class="subtitle">系统展示第 2–8 章 matplotlib 可视化内容 · 纯静态网站骨架（占位内容待替换为本人真实作品）</p>
+    <p class="subtitle">系统展示第 2–8 章 Matplotlib 可视化作品 · 纯静态个人课程网站</p>
     <div class="hero-meta">
       <div class="meta-item"><span class="meta-label">班级</span><span class="meta-value">0225403</span></div>
       <div class="meta-item"><span class="meta-label">姓名</span><span class="meta-value">吴瀚霖</span></div>
@@ -45,10 +45,9 @@
       <div class="meta-item"><span class="meta-label">网站地址</span><span class="meta-value">https://jiqingchen123.github.io/082540745/</span></div>
     </div>
     <div class="hero-url">
-      <strong>报告首页必须注明本人网站访问地址：</strong>上线后把网址填到上方“网站地址”，例如
-      <code>https://你的用户名.github.io/学号/</code>（GitHub Pages）或
-      <code>https://你的用户名.gitee.io/学号/</code>（Gitee Pages）。
-      <strong>主页地址须包含本人学号</strong>，否则按零分处理。
+      <strong>网站访问地址：</strong>
+      <code>https://jiqingchen123.github.io/082540745/</code>
+      （GitHub Pages，地址中包含本人学号）。
     </div>
   </div>
 </section>
@@ -57,16 +56,16 @@
   <div class="section-head"><h2>网站总体设计思路</h2><span class="section-tip">报告第 1 部分对应内容</span></div>
   <div class="card">
     <div class="ph-block">
-      <p class="ph-title">【请替换：网站的主题与整体设计思路】</p>
-      <p>例如：本网站围绕《数据可视化》课程第 2–8 章内容，按章节组织本人使用 matplotlib 完成的图表，目标是让批改老师能按章节逐图核对数据、选型、代码与效果解读。</p>
+      <p class="ph-title">网站主题与整体设计思路</p>
+      <p>本网站围绕湖北民族大学 2026 年秋季学期《数据可视化》课程第 2–8 章内容，按章节组织本人使用 Matplotlib 完成的图表练习。网站以“能够按章节逐图核对”为目标，每幅图表均配有人物、数据与场景、选型理由、核心代码实现要点和效果解读，便于把课堂练习、网站展示与书面报告相互对应。</p>
     </div>
     <div class="ph-block">
-      <p class="ph-title">【请替换：页面结构（首页与各章页面的组织方式）】</p>
-      <p>首页展示个人信息、设计思路与第 2–8 章导航卡片；每个章节页统一包含本章知识主线、图表卡片（图片 + 图题 + 说明 + 四项报告要素）与问题记录。</p>
+      <p class="ph-title">页面结构与内容组织方式</p>
+      <p>首页展示班级、姓名、学号、网站地址、总体设计思路和第 2–8 章导航卡片；每个章节页统一包含本章知识主线、图表卡片、图题、四项说明和本章问题与解决记录。章节之间通过顶部导航和页尾翻页链接互相跳转，使整个网站形成完整的课程作品集合。</p>
     </div>
     <div class="ph-block">
-      <p class="ph-title">【请替换：导航方式、整体风格与配色考虑】</p>
-      <p>顶部吸顶导航在 8 个页面间切换并高亮当前章节；采用学术清爽的蓝白配色、卡片式布局与响应式栅格，保证电脑与手机均可阅读；图片支持点击放大。</p>
+      <p class="ph-title">导航方式、视觉风格与技术选择</p>
+      <p>网站采用顶部吸顶导航，在首页和七个章节页之间切换，并高亮当前章节；视觉上使用蓝白主色、卡片式布局和响应式栅格，兼顾桌面浏览器与手机浏览。页面为纯静态 HTML、CSS 和原生 JavaScript，不依赖后端数据库，可通过 GitHub Pages 直接访问，也可在本地双击 HTML 文件预览。图表图片使用相对路径引用，部署到子目录后仍能正常加载。</p>
     </div>
   </div>
 </section>
@@ -127,35 +126,33 @@
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>三步上手</h2></div>
+  <div class="section-head"><h2>网站使用与核对方式</h2></div>
   <div class="steps">
     <div class="step">
       <span class="step-num">1</span>
-      <h3>替换素材</h3>
-      <p>按《网站骨架使用指南.md》替换学号 / 姓名 / 班级 / 网址、章节文字与 images 下的图片，把占位图换成本人真实图表。</p>
+      <h3>按章节浏览</h3>
+      <p>通过顶部导航或下方章节卡片进入第 2–8 章，逐章查看图表、图题、数据场景、选型理由、代码要点和效果解读。</p>
     </div>
     <div class="step">
       <span class="step-num">2</span>
-      <h3>本地预览</h3>
-      <p>双击 index.html 即可在浏览器打开；或在本目录运行 <code>python3 -m http.server 8000</code> 后访问 localhost:8000。</p>
+      <h3>点击图片放大</h3>
+      <p>章节页中的图表支持点击放大查看，便于核对坐标轴、图例、注释、颜色条和图中数值。</p>
     </div>
     <div class="step">
       <span class="step-num">3</span>
-      <h3>部署上线</h3>
-      <p>按指南部署到 GitHub Pages 或 Gitee Pages，仓库 / 站点名建议使用学号；上线后用无痕窗口自检并把网址填入报告首页。</p>
+      <h3>与书面报告对应</h3>
+      <p>书面报告中的图号、图题和解读均以本站章节页面为准；报告截图来自部署后的真实网站页面。</p>
     </div>
   </div>
-  <p style="margin-top:16px"><a href="网站骨架使用指南.md">📄 打开《网站骨架使用指南.md》查看完整替换、预览、部署与报告对应步骤</a></p>
 </section>
 
 <section class="section">
   <div class="notice">
-    <strong>提交书面报告前的硬性检查（来自课程任务书）：</strong>
+    <strong>课程报告对应说明：</strong>
     <ul>
-      <li>报告首页注明本人网站访问地址，且主页地址含本人学号；批改期间保证网址可正常访问，不要删站或更改链接。</li>
-      <li>报告引用的每一幅图表都能在网站对应章节找到；至少 2 幅本人网站截图，图号编号齐全（如图 2-1、图 3-1）。</li>
-      <li>正文不少于 4000 字（不含代码与图题）；每幅图包含数据与场景、选型理由、核心代码、效果解读四项；至少 2 个真实问题与解决。</li>
-      <li>报告内容须与网站一致，不得虚构数据、图表或交互功能；最终导出 PDF 并在学习通期末任务中提交（截止时间以任务书 / 学习通显示为准）。</li>
+      <li>本站主页地址为 <code>https://jiqingchen123.github.io/082540745/</code>，地址中包含本人学号 082540745。</li>
+      <li>报告引用的图表均已在网站第 2–8 章对应页面展示，图号与章节顺序保持一致。</li>
+      <li>网站内容为纯静态页面，使用 HTML、CSS 和原生 JavaScript 实现；图表图片由本人课程练习导出的 Matplotlib 图形裁切整理而成。</li>
     </ul>
   </div>
 </section>
@@ -163,7 +160,7 @@
 <footer class="site-footer">
   <div class="container">
     <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
-    <p class="footer-note">本站为纯静态网站骨架（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开）；所有图表均为占位内容，替换为本人真实作品后再用于书面报告。</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开），用于展示本人第 2–8 章 matplotlib 可视化学习成果。</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
