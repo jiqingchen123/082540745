@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2章 使用 matplotlib 绘制基础图表｜《数据可视化》课程网站</title>
+<meta name="description" content="湖北民族大学2026年秋季学期《数据可视化》个人课程网站骨架（纯静态，占位内容待替换）">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="chapter2">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">数</span><span class="brand-text">数据可视化 · 个人课程网站</span></a>
+    <nav class="site-nav" aria-label="章节导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="chapter2.html" data-nav="chapter2" class="active">第2章</a>
+      <a href="chapter3.html" data-nav="chapter3">第3章</a>
+      <a href="chapter4.html" data-nav="chapter4">第4章</a>
+      <a href="chapter5.html" data-nav="chapter5">第5章</a>
+      <a href="chapter6.html" data-nav="chapter6">第6章</a>
+      <a href="chapter7.html" data-nav="chapter7">第7章</a>
+      <a href="chapter8.html" data-nav="chapter8">第8章</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<!--
+  第 2 章页面（骨架）。替换要点：
+  1. 本章知识主线：把下方“【请替换】”区块改写成你自己的话；
+  2. 每幅图表：替换 images/ch2-*.png 图片、图题、四项说明与核心代码；
+  3. 书面报告中本章每一幅图都要能在本页找到，图号（图 2-1 等）保持一致。
+-->
+<nav class="breadcrumb" aria-label="面包屑">
+  <a href="index.html">首页</a> &nbsp;/&nbsp; 第 2 章
+</nav>
+
+<section class="chapter-hero">
+  <h1>第 2 章　使用 matplotlib 绘制基础图表</h1>
+  <p class="ch-sub">柱形图、条形图、箱形图、折线图、直方图、饼图、散点图（气泡图）、堆积面积图、误差棒图、雷达图等基础图表的适用场景与选型依据。</p>
+  <div class="knowledge-block">
+    <h3>本章知识主线与图表构成</h3>
+    <div class="ph-block">
+      <p class="ph-title">本章围绕分类比较、分布、趋势、构成、相关关系、结构变化和多维对比等基础分析任务，使用 matplotlib 完成 10 幅基础图表。</p>
+      <p>图 2-1 至图 2-10 依次覆盖柱形图、条形图、箱形图、折线图、直方图、饼图、气泡图、堆积面积图、误差棒图和雷达图，分别用于展示类别数值、数据分布、时间趋势、占比构成、变量关系、累积结构、误差范围和综合性能。</p></p>
+    </div>
+    <div class="knowledge-points">
+      <strong>任务书要求对照（仅供自查，不是你的成果，提交前可删除本框）：</strong>
+      <ul>
+<li>柱形图、条形图：比较不同类别之间的数值大小；条形图更适合类别名称较长或类别较多的情况。</li>
+<li>折线图：展示随时间或有序类别变化的趋势；直方图：展示连续数据的分布；箱形图：展示中位数、四分位与异常值。</li>
+<li>饼图：展示构成占比（类别不宜过多）；散点图（气泡图）：展示两个（或三个）变量之间的关系。</li>
+<li>堆积面积图：同时展示总量与各部分构成随时间的变化；误差棒图：展示均值与误差范围；雷达图：多维度综合对比。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="charts">
+  <div class="section-head">
+    <h2>本章图表（10 幅）</h2>
+    <span class="section-tip">点击图片可放大查看</span>
+  </div>
+
+  <article class="chart-card" id="fig-2-1">
+    <header class="chart-head">
+      <span class="chart-no">图 2-1</span>
+      <h3>柱形图：各品类月销售额统计</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-1_bar.png" alt="图 2-1　各品类月销售额统计（柱形图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-1　各品类月销售额统计（柱形图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中展示电子产品、服装鞋帽、家居百货、美妆个护和食品生鲜五个品类的月销售额，纵轴单位为万元，用于比较不同品类的销售规模。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：柱形图适合比较离散类别之间的数值大小。各品类名称彼此独立，使用垂直柱形能够直观呈现高低差异，比折线图更适合表达分类比较关系。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+categories = [&#x27;电子产品&#x27;, &#x27;服装鞋帽&#x27;, &#x27;家居百货&#x27;, &#x27;美妆个护&#x27;, &#x27;食品生鲜&#x27;]
+sales = [550, 420, 280, 390, 610]
+plt.bar(categories, sales, color=&#x27;#008080&#x27;)
+plt.title(&#x27;各品类月销售额统计&#x27;)
+plt.ylabel(&#x27;销售额（万元）&#x27;)
+plt.grid(axis=&#x27;y&#x27;, linestyle=&#x27;--&#x27;, alpha=0.6)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>食品生鲜的月销售额最高，约为 610 万元；家居百货最低，约为 280 万元。电子产品位居第二，说明不同品类的销售规模存在明显差距。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-2">
+    <header class="chart-head">
+      <span class="chart-no">图 2-2</span>
+      <h3>条形图：不同城市季度人均消费支出对比</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-2_horizontal_bar.png" alt="图 2-2　不同城市季度人均消费支出对比（条形图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-2　不同城市季度人均消费支出对比（条形图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中比较北京、上海、广州、深圳四个城市 Q1 与 Q2 的人均消费支出，横轴单位为元，用于观察城市之间和季度之间的差异。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：条形图使用水平条展示分类数据，适合城市名称较长、类别较多的比较场景。将 Q1 与 Q2 分组显示，也便于观察同一城市两个季度的变化。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+import numpy as np
+cities = [&#x27;深圳&#x27;, &#x27;广州&#x27;, &#x27;上海&#x27;, &#x27;北京&#x27;]
+q1 = [10500, 9800, 11400, 12000]
+q2 = [12000, 10900, 12800, 13500]
+y = np.arange(len(cities))
+plt.barh(y - 0.2, q1, height=0.4, label=&#x27;Q1 支出&#x27;)
+plt.barh(y + 0.2, q2, height=0.4, label=&#x27;Q2 支出&#x27;)
+plt.yticks(y, cities)
+plt.xlabel(&#x27;人均消费支出（元）&#x27;)
+plt.legend()
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>四个城市 Q2 人均消费支出均高于 Q1，其中北京的 Q2 支出最高，深圳和上海也处于较高水平。条形图使城市名称和数值对照更加清晰。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-3">
+    <header class="chart-head">
+      <span class="chart-no">图 2-3</span>
+      <h3>箱形图：不同工艺下零件质量分布</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-3_boxplot.png" alt="图 2-3　不同工艺下零件质量分布（箱形图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-3　不同工艺下零件质量分布（箱形图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中比较工艺 A、工艺 B、工艺 C 三种工艺生产零件的质量分布，纵轴单位为克，包含中位数、四分位数、须线和异常值。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：箱形图能够同时展示集中趋势、离散程度、四分位范围和异常值，适合比较多组连续数值数据的分布情况。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+data = [
+    [90, 95, 98, 100, 102, 109],
+    [99, 103, 105, 106, 107, 109],
+    [80, 88, 92, 97, 100, 115]
+]
+plt.boxplot(data, labels=[&#x27;工艺 A&#x27;, &#x27;工艺 B&#x27;, &#x27;工艺 C&#x27;])
+plt.ylabel(&#x27;质量（克）&#x27;)
+plt.grid(axis=&#x27;y&#x27;, linestyle=&#x27;--&#x27;, alpha=0.6)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>工艺 B 的中位数较高且箱体较窄，质量相对集中；工艺 C 的箱体跨度较大，并出现低位和高位异常点，说明其质量波动更明显。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-4">
+    <header class="chart-head">
+      <span class="chart-no">图 2-4</span>
+      <h3>折线图：公司近 7 年营收和利润变化</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-4_line.png" alt="图 2-4　公司近 7 年营收和利润变化（折线图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-4　公司近 7 年营收和利润变化（折线图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中展示 2019—2025 年公司营收和利润的变化，纵轴单位为亿元，用于观察两个指标随年份的变化趋势。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：折线图适合展示有序时间维度上的连续变化。将营收和利润放在同一坐标系中，可以直接比较二者的增长速度和变化方向。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+years = [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+revenue = [2.5, 3.1, 4.0, 5.2, 6.5, 7.8, 8.5]
+profit = [0.5, 0.7, 0.9, 1.3, 1.8, 2.2, 2.5]
+plt.plot(years, revenue, marker=&#x27;o&#x27;, label=&#x27;营收（亿元）&#x27;)
+plt.plot(years, profit, marker=&#x27;s&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;利润（亿元）&#x27;)
+plt.xlabel(&#x27;年份&#x27;); plt.ylabel(&#x27;金额（亿元）&#x27;)
+plt.legend(); plt.grid(alpha=0.4)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>2019—2025 年营收和利润均保持上升趋势，营收增长幅度更大；利润曲线虽然持续增长，但绝对值始终低于营收。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-5">
+    <header class="chart-head">
+      <span class="chart-no">图 2-5</span>
+      <h3>直方图：数学成绩分布</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-5_histogram.png" alt="图 2-5　数学成绩分布直方图" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-5　数学成绩分布直方图</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中以成绩分数为横轴、学生人数或频率为纵轴，展示数学成绩在不同分数区间中的分布情况。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：直方图用于展示连续数值数据的频数分布，能够反映数据集中区间、偏态和离散程度，适合成绩分布分析。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+scores = [48, 52, 53, 55, 57, 58, 61, 63, 65, 67, 69,
+          70, 71, 72, 73, 74, 75, 76, 77, 78, 79,
+          80, 81, 82, 83, 84, 85, 86, 88, 91, 95, 97, 99]
+plt.hist(scores, bins=10, color=&#x27;#ffb347&#x27;, edgecolor=&#x27;black&#x27;)
+plt.xlabel(&#x27;成绩分数&#x27;); plt.ylabel(&#x27;学生人数（频率）&#x27;)
+plt.grid(axis=&#x27;y&#x27;, linestyle=&#x27;--&#x27;, alpha=0.5)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>成绩主要集中在 70—85 分区间，其中 70 分附近人数较多；低分和高分区间人数相对较少，整体呈中间集中的分布特征。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-6">
+    <header class="chart-head">
+      <span class="chart-no">图 2-6</span>
+      <h3>饼图：项目团队成员专业构成</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-6_pie.png" alt="图 2-6　项目团队成员专业构成（饼图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-6　项目团队成员专业构成（饼图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中展示后端开发、前端开发、软件测试和 UI/UX 设计四类成员在项目团队中的占比，用于说明团队专业结构。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：饼图适合表达单个整体中各部分的占比关系。本图类别数量较少，且每类都有明确百分比，因此适合使用饼图。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+labels = [&#x27;后端开发&#x27;, &#x27;前端开发&#x27;, &#x27;软件测试&#x27;, &#x27;UI/UX设计&#x27;]
+sizes = [37.5, 30.0, 20.0, 12.5]
+colors = [&#x27;#1f77b4&#x27;, &#x27;#ff7f0e&#x27;, &#x27;#d62728&#x27;, &#x27;#2ca02c&#x27;]
+plt.pie(sizes, labels=labels, colors=colors, autopct=&#x27;%1.1f%%&#x27;,
+        explode=(0.06, 0, 0, 0), startangle=90)
+plt.axis(&#x27;equal&#x27;)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>后端开发占比最高，为 37.5%；前端开发次之，为 30.0%；软件测试和 UI/UX 设计分别占 20.0% 和 12.5%，团队开发类成员占比较大。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-7">
+    <header class="chart-head">
+      <span class="chart-no">图 2-7</span>
+      <h3>气泡图：城市人口、GDP 与人均收入关系</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-7_bubble.png" alt="图 2-7　城市人口、GDP 与人均收入关系（气泡图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-7　城市人口、GDP 与人均收入关系（气泡图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中横轴为人口（万人），纵轴为 GDP（亿元），气泡颜色表示人均收入（万元），用于同时观察三个变量之间的关系。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：散点图可以展示两个变量的关系，气泡图进一步利用气泡大小或颜色编码第三个变量，适合多变量关系的综合比较。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+import numpy as np
+population = [300, 500, 800, 950, 1200, 1500]
+gdp = [150, 200, 350, 450, 600, 700]
+income = [6.2, 6.0, 7.8, 7.1, 8.6, 9.2]
+sc = plt.scatter(population, gdp, s=np.array(income)*120, c=income,
+                 cmap=&#x27;viridis&#x27;, alpha=0.75, edgecolors=&#x27;white&#x27;)
+plt.xlabel(&#x27;人口（万人）&#x27;); plt.ylabel(&#x27;GDP（亿元）&#x27;)
+plt.colorbar(sc, label=&#x27;人均收入（万元）&#x27;)
+plt.grid(alpha=0.3)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>随着人口和 GDP 增加，气泡整体呈现向右上方分布的趋势；右上角城市的人均收入颜色更亮，说明人口、经济规模与人均收入可能存在同向变化，但不能仅凭图形判定因果关系。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-8">
+    <header class="chart-head">
+      <span class="chart-no">图 2-8</span>
+      <h3>堆积面积图：APP 活跃用户来源构成</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-8_stacked_area.png" alt="图 2-8　APP 活跃用户来源堆积面积图" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-8　APP 活跃用户来源堆积面积图</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中展示 1—6 月自然流量、广告投放和内容营销三类来源带来的活跃用户数，纵轴单位为万人，用于观察总量和构成变化。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：堆积面积图既能展示各部分随时间的变化，也能通过面积叠加反映总量变化，适合表现用户来源结构的动态演变。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+months = [1, 2, 3, 4, 5, 6]
+natural = [10, 12, 15, 18, 20, 22]
+ads = [4, 6, 8, 10, 12, 13]
+content = [4, 5, 7, 8, 10, 12]
+plt.stackplot(months, natural, ads, content,
+              labels=[&#x27;自然流量&#x27;, &#x27;广告投放&#x27;, &#x27;内容营销&#x27;],
+              colors=[&#x27;#66bb6a&#x27;, &#x27;#ffca28&#x27;, &#x27;#42a5f5&#x27;])
+plt.xlabel(&#x27;月份&#x27;); plt.ylabel(&#x27;活跃用户数（万人）&#x27;)
+plt.legend(loc=&#x27;upper left&#x27;)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>1—6 月活跃用户总量持续上升，自然流量始终是基础组成部分；广告投放和内容营销的面积也逐步扩大，说明新增用户来源更加多元。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-9">
+    <header class="chart-head">
+      <span class="chart-no">图 2-9</span>
+      <h3>误差棒图：不同处理时间下的反应强度</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-9_errorbar.png" alt="图 2-9　不同处理时间下的反应强度变化（误差棒图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-9　不同处理时间下的反应强度变化（误差棒图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中横轴为处理时间（小时），纵轴为平均反应强度，误差棒表示对应时间点的波动范围或标准误，用于比较均值和不确定性。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：误差棒图在折线或点图基础上加入误差范围，既能展示均值变化趋势，又能体现数据离散程度，适合实验或测量结果的可视化。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+time = [1, 2, 4, 8, 12]
+mean = [15, 22, 35, 48, 55]
+err = [2, 2.5, 3.5, 4, 5.5]
+plt.errorbar(time, mean, yerr=err, fmt=&#x27;-o&#x27;, color=&#x27;green&#x27;,
+             capsize=5, label=&#x27;平均反应强度&#x27;)
+plt.xlabel(&#x27;处理时间（小时）&#x27;); plt.ylabel(&#x27;平均强度&#x27;)
+plt.legend(); plt.grid(alpha=0.3)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>平均反应强度随处理时间增加而上升，8 小时后增速放缓；误差棒在 12 小时处较长，说明该时间点的结果波动相对更明显。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="fig-2-10">
+    <header class="chart-head">
+      <span class="chart-no">图 2-10</span>
+      <h3>雷达图：产品 A 与产品 B 性能对比</h3>
+    </header>
+    <figure class="chart-figure">
+      <div class="chart-frame">
+        <img class="chart-img" src="images/chapter2/fig2-10_radar.png" alt="图 2-10　产品 A 与产品 B 性能对比（雷达图）" loading="lazy">
+      </div>
+      <figcaption class="chart-caption">图 2-10　产品 A 与产品 B 性能对比（雷达图）</figcaption>
+    </figure>
+    <div class="chart-body">
+      <div class="report-grid">
+        <section class="report-item report-data">
+          <h4>① 数据与场景</h4>
+          <p>数据与场景：图中从性能、设计、续航、价格和服务五个维度比较产品 A 与产品 B，数值范围为 0—10，用于进行多指标综合对比。</p>
+        </section>
+        <section class="report-item report-reason">
+          <h4>② 选型理由</h4>
+          <p>选型理由：雷达图适合展示多个维度的综合表现，能够在同一极坐标体系中比较两个对象的轮廓差异，便于识别优势项和短板。</p>
+        </section>
+        <section class="report-item report-code">
+          <h4>③ 核心代码（实现要点）</h4>
+          <pre><code>import matplotlib.pyplot as plt
+import numpy as np
+labels = [&#x27;性能&#x27;, &#x27;设计&#x27;, &#x27;续航&#x27;, &#x27;价格&#x27;, &#x27;服务&#x27;]
+a = [9.2, 7.8, 8.5, 6.8, 9.0]
+b = [7.2, 9.0, 8.0, 8.8, 7.5]
+angles = np.linspace(0, 2*np.pi, len(labels), endpoint=False).tolist()
+a += a[:1]; b += b[:1]; angles += angles[:1]
+ax = plt.subplot(111, polar=True)
+ax.plot(angles, a, &#x27;-o&#x27;, label=&#x27;产品 A&#x27;)
+ax.fill(angles, a, alpha=0.25)
+ax.plot(angles, b, &#x27;-s&#x27;, label=&#x27;产品 B&#x27;)
+ax.fill(angles, b, alpha=0.25)
+ax.set_xticks(angles[:-1]); ax.set_xticklabels(labels)
+ax.set_ylim(0, 10); ax.legend(loc=&#x27;lower left&#x27;)
+plt.show()</code></pre>
+        </section>
+        <section class="report-item report-effect">
+          <h4>④ 效果解读</h4>
+          <p>产品 A 在性能和服务维度更突出，产品 B 在设计和价格维度得分更高；续航方面两者较接近。雷达图显示两款产品的优势维度不同。</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+</section>
+<section class="section">
+  <div class="section-head"><h2>本章问题与解决记录（可选，报告需至少 2 个真实问题）</h2></div>
+  <div class="card">
+    <p>书面报告第 4 部分要求“问题与解决”至少 2 个真实问题（如中文乱码、坐标轴刻度拥挤、图例遮挡、颜色搭配、页面布局、图片显示等）。建议在制作过程中随手记录，下表为占位模板，<strong>必须填写你本人实际遇到的问题与有效解决办法</strong>。</p>
+    <table class="problem-table">
+      <thead>
+        <tr><th style="width:46px">序号</th><th>遇到的真实问题（现象）</th><th>解决办法（具体操作 / 代码要点）</th><th style="width:130px">对应图表</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="ph">【请替换：如“中文显示为方框 / 乱码”】</span></td>
+          <td><span class="ph">【请替换：如“设置 font.sans-serif 为本机中文字体并解决负号显示”】</span></td>
+          <td><span class="ph">图 2-__</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="ph">【请替换：如“图例遮挡数据 / 刻度拥挤”】</span></td>
+          <td><span class="ph">【请替换：如“调整 legend 位置、旋转刻度、增大画布或 subplots_adjust”】</span></td>
+          <td><span class="ph">图 2-__</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="notice">
+    <strong>书面报告对应检查（本章）：</strong>
+    <ul>
+      <li>本章每一幅图（图 2-1 至图 2-3）在报告中都要有“数据与场景 / 选型理由 / 核心代码 / 效果解读”四项说明。</li>
+      <li>报告引用的图号、图题须与本页一致；报告中的截图应来自本人网站页面（至少 2 幅全站截图，可分散在各章）。</li>
+      <li>报告正文不少于 4000 字（不含代码与图题）；报告内容、数据与交互功能必须能在本网站找到对应，不一致或虚构会被扣分。</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager" aria-label="章节翻页">
+  <a class="pager-prev" href="index.html">
+    <span class="pager-label">上一页</span>
+    <span class="pager-title">返回首页</span>
+  </a>
+  <a class="pager-next" href="chapter3.html">
+    <span class="pager-label">下一页</span>
+    <span class="pager-title">第 3 章</span>
+  </a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>湖北民族大学 2026 年秋季学期《数据可视化》课程个人网站 · 吴瀚霖（学号：082540745）</p>
+    <p class="footer-note">本站为纯静态网站（HTML + CSS + 原生 JavaScript，无外部依赖，可离线打开），用于展示本人第 2–8 章 matplotlib 可视化学习成果。</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
